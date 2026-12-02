@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Back Exosuit 3D · DGIST SAIL Lab</title>
+  <meta name="description" content="Interactive 3D visual hub for the DGIST SAIL Lab active cable-driven back exosuit: compare designs, inspect standing suit anatomy, and explore every experiment.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B2447'/%3E%3Cpath d='M32 14v36M22 22c-3 8-3 16 0 24M42 22c3 8 3 16 0 24' stroke='%23fff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='34' r='4.5' fill='%2314B8A6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>SAIL Back Exosuit 3D</h1>
+      <span class="tag">DGIST Soft Augmented Intelligence Lab</span>
+    </div>
+
+    <nav class="nav-pills" role="tablist" aria-label="Views">
+      <button role="tab" data-tab="compare" aria-selected="true">3D Compare</button>
+      <button role="tab" data-tab="anatomy" aria-selected="false">Suit Anatomy</button>
+      <button role="tab" data-tab="hub" aria-selected="false">What We Tried</button>
+      <button role="tab" data-tab="results" aria-selected="false">Simple Results</button>
+    </nav>
+
+    <div class="top-actions">
+      <a class="pill-link" href="https://github.com/mushfique-dgist/back-exosuit-3d" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SHARED FULL-BLEED 3D STUDIO (used by both 3D Compare & Suit Anatomy!) -->
+    <section id="studioView" class="view-section studio-shell">
+      <div class="stage" id="stage">
+        <div class="actor-labels" id="actorLabels"></div>
+        <div class="pins-layer" id="pinsLayer" hidden></div>
+
+        <!-- TOP FLOATING HUD: 3D Compare Mode -->
+        <div class="hud-bar-top" id="compareTopHud">
+          <div class="glass-pill compare-picker">
+            <div class="slot-pick">
+              <span class="slot-dot" id="dotLeft"></span>
+              <div>
+                <label for="selLeft">Left (Baseline)</label>
+                <select id="selLeft" aria-label="Left suit selection"></select>
+              </div>
+            </div>
+            <span class="vs-sep">vs</span>
+            <div class="slot-pick">
+              <span class="slot-dot" id="dotRight"></span>
+              <div>
+                <label for="selRight">Right (Compare)</label>
+                <select id="selRight" aria-label="Right suit selection"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-pill live-hud">
+            <div class="metric-mini">
+              <span class="k">Lift Relief <button class="help-dot" data-help="lift_relief" aria-label="Explain Lift Relief">?</button></span>
+              <span class="v num" id="hudRelief">–</span>
+              <span class="sub" id="hudReliefSub">vs no suit</span>
+            </div>
+            <div class="metric-mini">
+              <span class="k">Peak Squeeze <button class="help-dot" data-help="peak_squeeze" aria-label="Explain Peak Squeeze">?</button></span>
+              <span class="v num" id="hudPeak">–</span>
+              <span class="sub" id="hudPeakSub">right suit</span>
+            </div>
+            <div class="metric-mini">
+              <span class="k">Cable Pull <button class="help-dot" data-help="cable_jerk" aria-label="Explain Cable Pull">?</button></span>
+              <span class="v num" id="hudCable">0 N</span>
+              <span class="sub" id="hudCableSub">live now</span>
+            </div>
+            <button class="btn-soft" id="btnDetails" aria-expanded="false">Details ▾</button>
+          </div>
+        </div>
+
+        <!-- TOP FLOATING HUD: Standing Suit Anatomy Mode -->
+        <div class="hud-bar-top" id="anatomyTopHud" hidden>
+          <div class="glass-pill anatomy-hud">
+            <span class="lever-badge num" id="anatomyLeverBadge">12.5 cm behind L5–S1</span>
+            <span class="note" id="anatomyNote">Drag to orbit 360° · Click any pin to inspect hardware</span>
+          </div>
+          <div class="glass-pill" style="padding: 6px 10px; display: flex; gap: 8px; align-items: center;">
+            <button class="btn-soft on" id="btnPinsToggle">Pins On</button>
+            <button class="btn-soft" id="btnAnatomyBack">Back View</button>
+            <button class="btn-soft" id="btnAnatomySide">Side View</button>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE DETAILS DRAWER (Progressive Disclosure — hidden at rest!) -->
+        <aside class="glass-pill drawer" id="detailsDrawer" hidden>
+          <div class="drawer-sec">
+            <h3>Live Lower-Back Squeeze (L5–S1) <span class="num" id="chartNowComp" style="font-weight:500;color:var(--muted)"></span></h3>
+            <canvas id="compChart" width="300" height="126" title="Click anywhere to jump to that time"></canvas>
+          </div>
+          <div class="drawer-sec">
+            <h3>Live Cable Pull Force <span class="num" id="chartNowCable" style="font-weight:500;color:var(--muted)"></span></h3>
+            <canvas id="cableChart" width="300" height="110" title="Click anywhere to jump to that time"></canvas>
+          </div>
+          <div class="drawer-sec">
+            <h3>Held-Out Summary (288 Unseen Lifts)</h3>
+            <table class="compare-mini-table" id="miniCompareTable">
+              <thead><tr><th>Metric</th><th id="thLeft">Left</th><th id="thRight">Right</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="drawer-sec">
+            <h3>Display Options</h3>
+            <div class="toggles">
+              <label class="toggle-item"><input type="checkbox" data-opt="muscles" checked> Muscles</label>
+              <label class="toggle-item"><input type="checkbox" data-opt="hardware" checked> Suit Frame</label>
+              <label class="toggle-item"><input type="checkbox" data-opt="cables" checked> Cables</label>
+              <label class="toggle-item"><input type="checkbox" data-opt="box" checked> 10 kg Box</label>
+              <label class="toggle-item"><input type="checkbox" data-opt="overlay"> Ghost Overlay</label>
+              <label class="toggle-item"><input type="checkbox" data-opt="shadows" checked> Shadows</label>
+            </div>
+          </div>
+          <div class="drawer-sec">
+            <h3>What You Are Seeing</h3>
+            <p class="plain-note" id="drawerExplain"></p>
+          </div>
+        </aside>
+
+        <!-- STANDING ANATOMY PIN POPOVER -->
+        <div class="glass-pill pin-popover" id="pinPopover" hidden>
+          <div class="pp-head">
+            <div>
+              <h3 id="ppTitle"></h3>
+              <div class="pp-sub" id="ppShort"></div>
+            </div>
+            <button class="icon-btn ghost" id="ppClose" aria-label="Close">✕</button>
+          </div>
+          <p id="ppBody"></p>
+          <p class="pp-cur" id="ppCur"></p>
+        </div>
+
+        <!-- BOTTOM FLOATING DOCK: 3D Compare Playback + Camera -->
+        <div class="glass-pill hud-dock-bottom" id="compareDock">
+          <button class="icon-btn" id="btnPlay" aria-label="Play or pause (Space)" title="Play / Pause (Space)">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="icon-btn ghost" id="btnStepBack" title="Previous frame (←)" aria-label="Previous frame">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button class="icon-btn ghost" id="btnStepFwd" title="Next frame (→)" aria-label="Next frame">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg>
+          </button>
+          <div class="scrubber-wrap">
+            <input id="timeSlider" type="range" min="0" max="6" step="0.01" value="0" aria-label="Lift time">
+            <span class="clock num" id="clockText">0.00 s</span>
+          </div>
+          <select class="speed-sel" id="selSpeed" aria-label="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+          </select>
+          <div class="seg-mini" id="camButtons" role="group" aria-label="Camera angle">
+            <button data-cam="threequarter" class="on">3/4</button>
+            <button data-cam="back">Back</button>
+            <button data-cam="side">Side</button>
+            <button data-cam="l5s1">Lower Back</button>
+          </div>
+        </div>
+
+        <!-- BOTTOM FLOATING DOCK: Standing Suit Anatomy Switcher -->
+        <div class="glass-pill hud-dock-bottom" id="anatomyDock" hidden>
+          <div class="seg-mini" id="anatomyPresets" role="group" aria-label="Suit design">
+            <button data-preset="current">Current Suit (8 cm)</button>
+            <button data-preset="proposed" class="on">Proposed Standoff (12.5 cm)</button>
+            <button data-preset="folded">Folded Flat (2 cm · Walking)</button>
+            <button data-preset="upper">16 cm Upper Bound</button>
+          </div>
+        </div>
+
+        <!-- LOADING OVERLAY -->
+        <div class="loading-overlay" id="loading">
+          <div class="spinner"></div>
+          <span id="loadingText">Loading 3D simulation…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHAT WE TRIED (Visual Experiment Hub & Future Roadmap) -->
+    <section id="hubView" class="view-section" hidden></section>
+
+    <!-- TAB 4: SIMPLE RESULTS (Clear Comparison vs Prof.'s Current 8 cm Suit) -->
+    <section id="resultsView" class="view-section" hidden></section>
+  </main>
+
+  <!-- Global Plain-English Hover/Click Glossary Popover -->
+  <div class="glass-pill glossary-pop" id="glossaryPop" role="tooltip"></div>
+
+  <script>
+    if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap')) || !window.DecompressionStream) {
+      document.getElementById('loadingText').textContent = 'Please open in a modern browser (Chrome/Edge 89+, Safari 16.4+, or Firefox 113+).';
+      document.querySelector('#loading .spinner').hidden = true;
+    }
+  </script>
+</body>
+</html>

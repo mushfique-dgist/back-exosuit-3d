@@ -1,0 +1,633 @@
+{
+ "lift": {
+  "angles": [
+   1.8,
+   1.4,
+   0.27,
+   -0.25,
+   0.15
+  ],
+  "body_mass": 0.8,
+  "eval_seed_base": 9107,
+  "id": 2412,
+  "mass": 10,
+  "posture_id": "asym_train:110",
+  "split": "train_fit",
+  "strength": 1.0
+ },
+ "mujoco": "3.4.0",
+ "fps": 25.0,
+ "checks": {
+  "off": {
+   "cache": "off",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 18,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "cur_rule": {
+   "cache": "rulebar8_T500",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 18,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "cur_rl": {
+   "cache": "B3_A1_S1_s10_HN",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 20,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "band_stiff": {
+   "cache": "band8_k1500_s0",
+   "checked": false,
+   "reason": "lift 2412 is not among the cache's 16 starts"
+  },
+  "band_soft": {
+   "cache": "B15_band_12p5_m0p6",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 18,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "prop_rule_safe": {
+   "cache": "B15_rulebar_12p5_m0p6_T500",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 18,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "prop_rl": {
+   "cache": "B3_A1_S2_s10_HN",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 20,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "prop_softvest": {
+   "cache": "B3_A1_S2_s10_on_S2b_HN",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 20,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "upper_16cm": {
+   "cache": "B3_A1_S3_s10_HN",
+   "spec_fields_that_differ": [],
+   "same_steps": true,
+   "columns_compared": 20,
+   "max_abs_trace_diff": 0.0,
+   "same_outcome": true
+  },
+  "probe_substitution_at_185_35_vs_sim": {
+   "max_abs_trace_diff": 0.0
+  }
+ },
+ "bones": {
+  "file": "bones.bin.gz",
+  "bytes": 1693321,
+  "md5": "b79d60ad739eaf60677129a0f32f426d",
+  "meshes": 72,
+  "vertices": 93129,
+  "triangles": 185040
+ },
+ "standing": [
+  {
+   "key": "standing",
+   "receipt": {
+    "file": "standing.bin.gz",
+    "bytes": 4627,
+    "md5": "0e58eb1405648c8fbdc85f109d8c4655"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999987380377e-05,
+    "rot": 1.5201476583626139e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.465563776254953e-05
+   },
+   "frames": 1
+  },
+  {
+   "key": "standing_prop",
+   "receipt": {
+    "file": "standing_prop.bin.gz",
+    "bytes": 4643,
+    "md5": "d6747b5eaa97fc08c29f9588bc0687a5"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999987380377e-05,
+    "rot": 1.5201476583626139e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.465563776254953e-05
+   },
+   "frames": 1
+  }
+ ],
+ "runs": [
+  {
+   "key": "off",
+   "arm": "val_B0_off",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/off.bin.gz",
+    "bytes": 157182,
+    "md5": "88d270873f5c5d815a9be92ca8082665"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.525923451528577e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.6039379177000832e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 3925.6001234886917,
+    "mean_lift_comp_N": 3098.7613683274867,
+    "peak_ap_N": 2159.8646742824967,
+    "peak_ml_N": 522.513161129676,
+    "peak_cable_N": 0.0,
+    "end_time_s": 6.0,
+    "t_peak_s": 1.1,
+    "peak_comp_raw_N": 3940.559983047145,
+    "stand_comp_N": 2223.8017330146386,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 0.0,
+    "trunk_ext_lift": 0.932612187187629,
+    "work_pos_J": 0.0,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 314
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "cur_rule",
+   "arm": "val_B3bar_S1",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/cur_rule.bin.gz",
+    "bytes": 159635,
+    "md5": "c42577dd074aeb16f0a819fd904bc4d6"
+   },
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.525902484589281e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.738479268893368e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4132.450950376659,
+    "mean_lift_comp_N": 3098.1133528348137,
+    "peak_ap_N": 2094.867888584463,
+    "peak_ml_N": 614.5322486306517,
+    "peak_cable_N": 198.31342429012471,
+    "end_time_s": 6.0,
+    "t_peak_s": 1.02,
+    "peak_comp_raw_N": 4465.96814000756,
+    "stand_comp_N": 2221.7192673214663,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.737299010478396,
+    "trunk_ext_lift": 0.9035863221904685,
+    "work_pos_J": 24.271338469974303,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "cur_rl",
+   "arm": "val_VDB_S1_s10",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/cur_rl.bin.gz",
+    "bytes": 158927,
+    "md5": "6de06d71f792d7421f37b2f27e2f0c01"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.5259210160101233e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.793944447676555e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4225.975597815319,
+    "mean_lift_comp_N": 3082.1544988489786,
+    "peak_ap_N": 2117.3242708314247,
+    "peak_ml_N": 627.0407883860347,
+    "peak_cable_N": 244.49413013731677,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.9400000000000001,
+    "peak_comp_raw_N": 4473.168463438039,
+    "stand_comp_N": 2222.3466194633565,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.8465875057453545,
+    "trunk_ext_lift": 0.9025280639643023,
+    "work_pos_J": 23.913426547931927,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "band_stiff",
+   "arm": "val_B1_band_strong_S1",
+   "finished": false,
+   "fell": true,
+   "steps": 45,
+   "receipt": {
+    "file": "runs/band_stiff.bin.gz",
+    "bytes": 41143,
+    "md5": "14f2187e4e48877de4a823688335acc8"
+   },
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258875214835266e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.318416529123457e-05
+   },
+   "frames": 22,
+   "summary": {
+    "peak_comp_N": 6580.194074579287,
+    "mean_lift_comp_N": 2372.845570443734,
+    "peak_ap_N": 1453.7809227729806,
+    "peak_ml_N": 729.8086156774665,
+    "peak_cable_N": 709.7584080839139,
+    "end_time_s": 0.9,
+    "t_peak_s": 0.08,
+    "peak_comp_raw_N": 6766.38350566134,
+    "stand_comp_N": null,
+    "stand_tension_N": null,
+    "mean_cable_N": 201.53010757768595,
+    "trunk_ext_lift": 0.482089813125211,
+    "work_pos_J": 0.0,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 284
+   },
+   "activation_max": 248
+  },
+  {
+   "key": "band_soft",
+   "arm": "val_B1_band_best_S2",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/band_soft.bin.gz",
+    "bytes": 156303,
+    "md5": "771e1c49475ff61f23e4ee8ab129260d"
+   },
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258322027145166e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.7123263652173435e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4053.5142720237013,
+    "mean_lift_comp_N": 3050.203809493733,
+    "peak_ap_N": 2155.0269515855784,
+    "peak_ml_N": 766.8037857199015,
+    "peak_cable_N": 67.45562605591059,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.98,
+    "peak_comp_raw_N": 4087.6326706519676,
+    "stand_comp_N": 2212.2575395911576,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 7.100463328139637,
+    "trunk_ext_lift": 0.8470639237905746,
+    "work_pos_J": 0.0,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "prop_rule_safe",
+   "arm": "val_B3bar_S2",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/prop_rule_safe.bin.gz",
+    "bytes": 154084,
+    "md5": "455a122da996aa07089f42bb6ed6d4cb"
+   },
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258896081393747e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.536737165215186e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4201.948080320563,
+    "mean_lift_comp_N": 2968.660852853509,
+    "peak_ap_N": 2128.468329126841,
+    "peak_ml_N": 641.3139083683872,
+    "peak_cable_N": 174.9493176757696,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.86,
+    "peak_comp_raw_N": 4300.102328000531,
+    "stand_comp_N": 2216.278619693972,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.994864645963033,
+    "trunk_ext_lift": 0.8858290061537758,
+    "work_pos_J": 22.0386701299732,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "prop_rule_tuned",
+   "arm": "val_B3bar_S2_C240_d90",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/prop_rule_tuned.bin.gz",
+    "bytes": 143105,
+    "md5": "fbdf39910915b200352d230e592f0acd"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.525915329780858e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.6018422594642487e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4116.965212830419,
+    "mean_lift_comp_N": 2451.6549703878864,
+    "peak_ap_N": 1282.9125772676853,
+    "peak_ml_N": 546.5598998800517,
+    "peak_cable_N": 286.88949525076976,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "peak_comp_raw_N": 4325.193629352541,
+    "stand_comp_N": 2200.431944983727,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 17.99161192545489,
+    "trunk_ext_lift": 0.6112228743187315,
+    "work_pos_J": 91.3610603592195,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "prop_rl",
+   "arm": "val_VDB_S2_s10",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/prop_rl.bin.gz",
+    "bytes": 145580,
+    "md5": "4c0d37a5cab84fb3e2e5ec7769e677c2"
+   },
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259090469288417e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.642847320788455e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4111.78367416481,
+    "mean_lift_comp_N": 2677.8821867962633,
+    "peak_ap_N": 2082.7053361263306,
+    "peak_ml_N": 614.576048313267,
+    "peak_cable_N": 249.40407054772814,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "peak_comp_raw_N": 4397.146653612556,
+    "stand_comp_N": 2199.832342487801,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.876672739412015,
+    "trunk_ext_lift": 0.795365758437734,
+    "work_pos_J": 35.14689657912061,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "prop_softvest",
+   "arm": "val_VDB_S2b_s10",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/prop_softvest.bin.gz",
+    "bytes": 147765,
+    "md5": "abe0708cefe9d67b8fe9d61f87ed9005"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999929213711e-05,
+    "rot": 1.5259202622464052e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.4775317060132807e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4496.609537179381,
+    "mean_lift_comp_N": 2643.892393029624,
+    "peak_ap_N": 1958.4083247936012,
+    "peak_ml_N": 685.1725287413708,
+    "peak_cable_N": 205.8892661303817,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.8200000000000001,
+    "peak_comp_raw_N": 4518.343921000322,
+    "stand_comp_N": 2215.3032304987278,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 11.266096470815212,
+    "trunk_ext_lift": 0.7691340823375794,
+    "work_pos_J": 49.655647822213744,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "prop_nodamp",
+   "arm": "val_B3bar_S2_C240_d0",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/prop_nodamp.bin.gz",
+    "bytes": 166164,
+    "md5": "84eba09863965e632b079f50b0a93587"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.525903476168322e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.7498599307840266e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 4095.346740111105,
+    "mean_lift_comp_N": 3383.183741040304,
+    "peak_ap_N": 2114.460020935442,
+    "peak_ml_N": 689.6553508771325,
+    "peak_cable_N": 151.31043086255667,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.08,
+    "peak_comp_raw_N": 4356.75118759444,
+    "stand_comp_N": 2180.0749243180367,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 1.844439611035007,
+    "trunk_ext_lift": 0.8931697285458381,
+    "work_pos_J": 19.875731996409,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 304
+   },
+   "activation_max": 255
+  },
+  {
+   "key": "upper_16cm",
+   "arm": "val_VDB_S3_s10",
+   "finished": true,
+   "fell": false,
+   "steps": 300,
+   "receipt": {
+    "file": "runs/upper_16cm.bin.gz",
+    "bytes": 143079,
+    "md5": "cfa011739b3610b6be9651caf58bb921"
+   },
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.525784930841989e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5846112933436416e-05
+   },
+   "frames": 150,
+   "summary": {
+    "peak_comp_N": 3936.118563315546,
+    "mean_lift_comp_N": 2564.20979053074,
+    "peak_ap_N": 1321.8501797813487,
+    "peak_ml_N": 490.2852218552687,
+    "peak_cable_N": 257.1150970872011,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.08,
+    "peak_comp_raw_N": 4181.681392908854,
+    "stand_comp_N": 2210.7783152432226,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.491749749588744,
+    "trunk_ext_lift": 0.7084001480875083,
+    "work_pos_J": 49.711883420532885,
+    "definitions": "peak_* = peak of the 0.1 s moving average over the 50 Hz trace (metrics_ext.moving_peak); peak_cable_N = largest in-step cable tension; mean_lift_comp_N = mean L5-S1 compression for t <= 2.5 s; stand_* = mean for t > 3 s"
+   },
+   "muscles": 88,
+   "points": {
+    "cable": [
+     29,
+     29
+    ],
+    "muscle": 309
+   },
+   "activation_max": 255
+  }
+ ]
+}
