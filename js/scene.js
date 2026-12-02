@@ -787,20 +787,21 @@ export class StudioStage {
         }
 
         // Dual AK80-9 pancake motors + golden spools anchored DIRECTLY to Exo_Motor_R / Exo_Motor_L sites!
-        // Flush on back vest in 8 cm mode (+18 mm fwd vs 17.6 mm vest clearance -> 0 mm rib clipping);
-        // flush against titanium standoff mounting plate (+20 mm fwd) in 12.5 & 16 cm modes!
+        // Hidden on passive rubber-band scenarios (powered === false) so elastic bands never display motors!
         const mR = siteAt('Exo_Motor_R', new THREE.Vector3());
         const mL = siteAt('Exo_Motor_L', new THREE.Vector3());
-        for (const mSite of [mR, mL]) {
-          _vA.copy(mSite).addScaledVector(lumbar1.x, 0.019);
-          _vB.copy(mSite).addScaledVector(lumbar1.x, 0.004);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.046, COL_MOTOR);
-          _vA.copy(mSite).addScaledVector(lumbar1.x, 0.004);
-          _vB.copy(mSite).addScaledVector(lumbar1.x, -0.005);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.024, COL_SPOOL);
-          _vA.copy(mSite).addScaledVector(lumbar1.x, -0.005);
-          _vB.copy(mSite).addScaledVector(lumbar1.x, -0.009);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.032, COL_ALUM);
+        if (powered) {
+          for (const mSite of [mR, mL]) {
+            _vA.copy(mSite).addScaledVector(lumbar1.x, 0.019);
+            _vB.copy(mSite).addScaledVector(lumbar1.x, 0.004);
+            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.046, COL_MOTOR);
+            _vA.copy(mSite).addScaledVector(lumbar1.x, 0.004);
+            _vB.copy(mSite).addScaledVector(lumbar1.x, -0.005);
+            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.024, COL_SPOOL);
+            _vA.copy(mSite).addScaledVector(lumbar1.x, -0.005);
+            _vB.copy(mSite).addScaledVector(lumbar1.x, -0.009);
+            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.032, COL_ALUM);
+          }
         }
 
         // Cable clips & guide rollers placed directly on ALL upper/lower-back guide sites (0.0 mm gap to cable!)

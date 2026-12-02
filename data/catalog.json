@@ -26,73 +26,73 @@
     {
       "t": 0.25,
       "pitch_deg": 68.0,
-      "sym_N": 76.3,
+      "sym_N": 26.1,
       "fwd_N": 26.1
     },
     {
       "t": 0.75,
       "pitch_deg": 65.7,
-      "sym_N": 115.9,
+      "sym_N": 40.5,
       "fwd_N": 40.5
     },
     {
       "t": 1.25,
       "pitch_deg": 43.0,
-      "sym_N": 50.6,
+      "sym_N": 2.9,
       "fwd_N": 2.9
     },
     {
       "t": 1.75,
       "pitch_deg": 5.8,
-      "sym_N": 87.3,
+      "sym_N": 0.0,
       "fwd_N": 0.0
     },
     {
       "t": 2.25,
       "pitch_deg": -3.9,
-      "sym_N": 178.1,
+      "sym_N": 0.2,
       "fwd_N": 0.0
     },
     {
       "t": 2.75,
       "pitch_deg": -8.4,
-      "sym_N": 150.2,
+      "sym_N": 3.6,
       "fwd_N": 0.0
     },
     {
       "t": 3.25,
       "pitch_deg": -11.9,
-      "sym_N": 127.1,
+      "sym_N": 9.6,
       "fwd_N": 0.0
     },
     {
       "t": 3.75,
       "pitch_deg": -17.8,
-      "sym_N": 149.8,
+      "sym_N": 34.3,
       "fwd_N": 0.0
     },
     {
       "t": 4.25,
       "pitch_deg": -20.5,
-      "sym_N": 152.5,
+      "sym_N": 68.7,
       "fwd_N": 0.0
     },
     {
       "t": 4.75,
       "pitch_deg": -22.6,
-      "sym_N": 154.6,
+      "sym_N": 120.6,
       "fwd_N": 0.0
     },
     {
       "t": 5.25,
       "pitch_deg": -21.9,
-      "sym_N": 143.5,
+      "sym_N": 170.9,
       "fwd_N": 0.0
     },
     {
       "t": 5.75,
       "pitch_deg": -22.5,
-      "sym_N": 151.5,
+      "sym_N": 206.5,
       "fwd_N": 0.0
     }
   ],
@@ -116,6 +116,10 @@
         "finishes": 150.0,
         "total_lifts": 288,
         "falls": 14,
+        "falls_each": [
+          14
+        ],
+        "shared_finishes": 150,
         "peak_pct": 0.0,
         "cum_pct": 0.0,
         "lift_cum_pct": 0.0,
@@ -144,11 +148,15 @@
       "mass_kg": 0.0,
       "control_type": "3-line forward-angle + velocity damping",
       "summary": "Seonghwan's current 8 cm suit running a transparent 3-line forward-lean rule with motor brake.",
-      "detail": "Matches 4M-step RL within 0.29% total relief on the 8 cm hardware while staying completely transparent and predictable. Best starting controller for today's physical suit.",
+      "detail": "Matches 4M-step RL within 0.29 pp total relief on shared finishes (150/288) on the 8 cm hardware while staying completely transparent. Note: across all 288 starts including incomplete lifts, both 8 cm controllers increase total compression (+3.2% to +4.5%).",
       "stats": {
         "finishes": 212.0,
         "total_lifts": 288,
         "falls": 1,
+        "falls_each": [
+          1
+        ],
+        "shared_finishes": 150,
         "peak_pct": 0.34,
         "cum_pct": -2.35,
         "lift_cum_pct": -2.62,
@@ -158,9 +166,9 @@
         "snatch_p95_N": 444.0,
         "snatch_max_N": 567.0,
         "peak_N": 4704,
-        "lift_N": 3447,
-        "ap_N": 2431,
-        "ml_N": 1072
+        "lift_N": 3439,
+        "ap_N": 2437,
+        "ml_N": 1075
       }
     },
     {
@@ -176,12 +184,18 @@
       "stiffness_label": "100 kN/m stiff cable",
       "mass_kg": 0.0,
       "control_type": "Velocity-damped bilateral RL (3-seed mean)",
-      "summary": "Same 8 cm hardware with 4-million-step reinforcement learning. Barely beats the 3-line rule.",
-      "detail": "Because human lower-back fascia already sits 6.2 cm behind L5-S1, an 8 cm flush cable hits a geometric wall. RL adds only -0.29% extra total unloading over the simple rule.",
+      "summary": "Same 8 cm hardware with 4-million-step reinforcement learning (falls: 1/1/2 across 3 seeds). Barely beats the 3-line rule.",
+      "detail": "Because human lumbar paraspinal/fascia moment arm averages ~6.2 cm in supine MRI (Willard et al., 2012), an 8 cm flush cable provides limited leverage. RL adds only -0.29 pp extra shared-finish unloading over the simple rule.",
       "stats": {
         "finishes": 219.0,
         "total_lifts": 288,
         "falls": 2,
+        "falls_each": [
+          1,
+          1,
+          2
+        ],
+        "shared_finishes": 150,
         "peak_pct": 0.75,
         "cum_pct": -2.64,
         "lift_cum_pct": -3.25,
@@ -191,9 +205,9 @@
         "snatch_p95_N": 454.0,
         "snatch_max_N": 613.0,
         "peak_N": 4722,
-        "lift_N": 3428,
-        "ap_N": 2425,
-        "ml_N": 1054
+        "lift_N": 3416,
+        "ap_N": 2427,
+        "ml_N": 1060
       }
     },
     {
@@ -202,19 +216,25 @@
       "group": "Proposed +4.5 cm Standoff (12.5 cm)",
       "name": "Proposed Standoff (12.5 cm, +0.6 kg) · Balanced RL",
       "short": "Proposed 12.5 cm (RL)",
-      "tag": "Recommended Balanced",
+      "tag": "Proposed Balanced RL",
       "status": "recommended",
       "color": "#0E7C7B",
       "lever_cm": 12.5,
-      "stiffness_label": "20 kN/m tiny inline spring",
+      "stiffness_label": "20 kN/m modeled compliance",
       "mass_kg": 0.6,
       "control_type": "Velocity-damped bilateral RL (3-seed mean)",
-      "summary": "Buildable +4.5 cm collapsible titanium standoff (real +0.6 kg modeled) cuts lift squeeze -12.1% and shear -20.2% with zero falls.",
-      "detail": "Even with full +0.6 kg standoff frame weight modeled on the torso, moving the cable from 8 cm to 12.5 cm roughly triples total relief over the current suit with 0/288 falls across all 3 seeds.",
+      "summary": "Proposed +4.5 cm collapsible standoff (lumped +0.6 kg modeled) cuts shared-finish lift squeeze -12.1% and AP shear -20.2% with 0/288 falls across 3 seeds (at +2.2% peak cost).",
+      "detail": "Even with +0.6 kg lumped torso mass modeled, moving the cable from 8 cm to 12.5 cm (~3.0x current-rule shared total relief; -4.3% all-start total) hits 0/288 falls across all 3 seeds, though peak compression (+2.21%) exceeds the strict +1% threshold. Bench validation comes before rebuilding hardware.",
       "stats": {
         "finishes": 232.7,
         "total_lifts": 288,
         "falls": 0,
+        "falls_each": [
+          0,
+          0,
+          0
+        ],
+        "shared_finishes": 150,
         "peak_pct": 2.21,
         "cum_pct": -7.09,
         "lift_cum_pct": -12.09,
@@ -223,7 +243,7 @@
         "muscle_pct": -18.73,
         "snatch_p95_N": 318.0,
         "snatch_max_N": 395.0,
-        "peak_N": 4786,
+        "peak_N": 4785,
         "lift_N": 3108,
         "ap_N": 1957,
         "ml_N": 993
@@ -239,15 +259,21 @@
       "status": "recommended",
       "color": "#14B8A6",
       "lever_cm": 12.5,
-      "stiffness_label": "5 kN/m soft textile vest",
+      "stiffness_label": "5 kN/m modeled soft interface",
       "mass_kg": 0.6,
       "control_type": "Zero-shot transfer (no retraining)",
-      "summary": "Same controller transferred with zero retraining to a soft 5 kN/m textile vest: identical spine relief, lowest cable jerk (259 N).",
-      "detail": "Soft textile interfaces naturally absorb substantial cable loading work (Yandell 2017), and our zero-shot 5 kN/m test matches 20 kN/m within 0.15%. Seonghwan's real vest stiffness has not been measured yet — measure it first in half a day before buying any spring!",
+      "summary": "Same controller transferred with zero retraining to a 5 kN/m modeled soft interface: similar total relief (-7.04%), lowest cable jerk (259 N p95).",
+      "detail": "Soft textile human-exosuit interfaces exhibit low compliance (e.g. ankle exosuit work by Yandell et al., 2017). Rather than assuming 5 kN/m, we will directly measure Seonghwan's vest force-displacement curve on the bench first.",
       "stats": {
         "finishes": 233.7,
         "total_lifts": 288,
         "falls": 0,
+        "falls_each": [
+          0,
+          0,
+          0
+        ],
+        "shared_finishes": 150,
         "peak_pct": 2.06,
         "cum_pct": -7.04,
         "lift_cum_pct": -11.94,
@@ -256,31 +282,35 @@
         "muscle_pct": -18.06,
         "snatch_p95_N": 259.0,
         "snatch_max_N": 293.0,
-        "peak_N": 4780,
-        "lift_N": 3115,
-        "ap_N": 1969,
-        "ml_N": 998
+        "peak_N": 4779,
+        "lift_N": 3113,
+        "ap_N": 1970,
+        "ml_N": 991
       }
     },
     {
       "key": "prop_rule_safe",
       "file": "runs/prop_rule_safe.bin.gz",
       "group": "Proposed +4.5 cm Standoff (12.5 cm)",
-      "name": "Proposed Standoff (12.5 cm) · Zero-Peak Simple Rule",
-      "short": "12.5 cm Zero-Peak Rule",
-      "tag": "Zero Peak Penalty",
+      "name": "Proposed Standoff (12.5 cm) · Gentle Low-Peak Rule",
+      "short": "12.5 cm Gentle Rule",
+      "tag": "Lowest Peak (+0.04%)",
       "status": "good",
       "color": "#0B2447",
       "lever_cm": 12.5,
-      "stiffness_label": "20 kN/m inline spring",
+      "stiffness_label": "20 kN/m modeled compliance",
       "mass_kg": 0.6,
-      "control_type": "3-line rule (180 N ceiling, strong damping)",
-      "summary": "Gentle 3-line rule on the 12.5 cm standoff: zero extra peak squeeze (+0.04% / -0.1 N) with -3.6% total relief.",
-      "detail": "Choose this setting if keeping peak lower-back squeeze strictly at or below no-suit is the top priority. Beats heavily damped safety RL honestly.",
+      "control_type": "3-line rule (180 N ceiling, 185/35 damping)",
+      "summary": "Gentle 3-line rule on the 12.5 cm standoff: +0.04% [-0.87, +0.85]% peak squeeze (-0.1 N mean) with -3.6% shared total relief (2 falls).",
+      "detail": "Lowest peak compression option on 12.5 cm (beats heavily damped safety RL honestly), though its 95% CI spans zero and it records 2 falls on 288 lifts (+0.62% all-start total).",
       "stats": {
         "finishes": 226.0,
         "total_lifts": 288,
         "falls": 2,
+        "falls_each": [
+          2
+        ],
+        "shared_finishes": 150,
         "peak_pct": 0.04,
         "cum_pct": -3.55,
         "lift_cum_pct": -4.72,
@@ -305,15 +335,19 @@
       "status": "good",
       "color": "#0284C7",
       "lever_cm": 12.5,
-      "stiffness_label": "20 kN/m inline spring",
+      "stiffness_label": "20 kN/m modeled compliance",
       "mass_kg": 0.6,
-      "control_type": "3-line rule (240 N ceiling, moderate damping)",
-      "summary": "Hand-tuned 3-line rule beats RL on total relief (-9.6% full / -17.5% lift) and AP shear (-25%), at a +3.4% peak squeeze trade-off.",
-      "detail": "Honest finding: RL does NOT strictly dominate the 3-line rule curve! This simple tuned rule gives the highest unloading on the buildable suit with 0 falls (236/288 finishes), though pushing it slightly further (300 N) hits a collapse cliff.",
+      "control_type": "3-line rule (240 N ceiling, 90/17 damping)",
+      "summary": "Exploratory tuned 3-line rule beats RL on shared total relief (-9.6% full / -17.5% lift) and AP shear (-25.0%), at a +3.4% peak squeeze trade-off.",
+      "detail": "Honest finding (post-B4 exploratory sweep on train_val): RL does NOT strictly dominate the 3-line rule curve! This simple tuned rule gives the highest unloading on the buildable suit with 0/288 falls (236/288 finishes), though pushing it further (300 N / d=90) hits a collapse cliff.",
       "stats": {
         "finishes": 236.0,
         "total_lifts": 288,
         "falls": 0,
+        "falls_each": [
+          0
+        ],
+        "shared_finishes": 150,
         "peak_pct": 3.43,
         "cum_pct": -9.57,
         "lift_cum_pct": -17.53,
@@ -341,12 +375,16 @@
       "stiffness_label": "1,500 N/m passive elastic",
       "mass_kg": 0.0,
       "control_type": "Passive stretch (no motor)",
-      "summary": "Pulls hardest at the worst deep-bend posture: explodes peak squeeze +38.6% (+1,790 N) and causes 49 falls.",
-      "detail": "Directly answers 'Why not a rubber band?' Stiffening a passive band enough to help lifting creates huge compression spikes, +53% side-twist shear, and 710 N cable snatch.",
+      "summary": "Pulls hardest at deep bend: explodes peak squeeze +38.6% (6,486 N) and causes 49/288 falls (136 shared finishes).",
+      "detail": "Directly tests a stiff passive band without clutching: while mean lift compression drops on surviving lifts (3,023 N), peak compression explodes +38.6%, side-twist shear worsens +53.1%, snatch hits 710 N, and falls jump to 49/288.",
       "stats": {
         "finishes": 197.0,
         "total_lifts": 288,
         "falls": 49,
+        "falls_each": [
+          49
+        ],
+        "shared_finishes": 136,
         "peak_pct": 38.59,
         "cum_pct": -8.28,
         "lift_cum_pct": -15.73,
@@ -356,9 +394,9 @@
         "snatch_p95_N": 710.0,
         "snatch_max_N": 711.0,
         "peak_N": 6486,
-        "lift_N": 3622,
-        "ap_N": 2598,
-        "ml_N": 1590
+        "lift_N": 3023,
+        "ap_N": 2450,
+        "ml_N": 1595
       }
     },
     {
@@ -374,12 +412,16 @@
       "stiffness_label": "200 N/m passive elastic",
       "mass_kg": 0.6,
       "control_type": "Passive stretch (0.2 m slack)",
-      "summary": "Softening the band avoids compression spikes, but barely improves completion (166 vs 233) and worsens side-twist shear +4.8%.",
-      "detail": "Because a rubber band pulls passively based on stretch alone, it resists twisting motions and cannot time assistance cleanly across asymmetric 3D lifts.",
+      "summary": "Softening the band avoids large compression spikes (+1.0%), but barely improves completion (166 vs 233) and worsens side-twist shear +4.8%.",
+      "detail": "Because a simple passive band pulls strictly with stretch, it resists asymmetric twists and cannot match active velocity-damped assistance across 3D lifts.",
       "stats": {
         "finishes": 166.0,
         "total_lifts": 288,
         "falls": 4,
+        "falls_each": [
+          4
+        ],
+        "shared_finishes": 150,
         "peak_pct": 0.95,
         "cum_pct": -3.38,
         "lift_cum_pct": -4.5,
@@ -389,9 +431,9 @@
         "snatch_p95_N": 73.0,
         "snatch_max_N": 80.0,
         "peak_N": 4732,
-        "lift_N": 3377,
-        "ap_N": 2418,
-        "ml_N": 1186
+        "lift_N": 3373,
+        "ap_N": 2419,
+        "ml_N": 1127
       }
     },
     {
@@ -404,15 +446,19 @@
       "status": "failed",
       "color": "#EA580C",
       "lever_cm": 12.5,
-      "stiffness_label": "20 kN/m inline spring",
+      "stiffness_label": "20 kN/m modeled compliance",
       "mass_kg": 0.6,
       "control_type": "Forward-angle rule WITHOUT velocity damping",
-      "summary": "Removing cable-shortening velocity damping destroys almost all unloading (-1.1%) and crashes lift completions to 203 (3 falls).",
-      "detail": "Causal proof that cable-shortening velocity damping is physically mandatory for both simple active rules and RL.",
+      "summary": "Removing cable-shortening velocity damping collapses unloading (-1.1%) and drops lift completions to 203 (3 falls).",
+      "detail": "Causal evidence that cable-shortening velocity damping is critical for active rules in this plant.",
       "stats": {
         "finishes": 203.0,
         "total_lifts": 288,
         "falls": 3,
+        "falls_each": [
+          3
+        ],
+        "shared_finishes": 150,
         "peak_pct": 1.44,
         "cum_pct": -1.14,
         "lift_cum_pct": -0.09,
@@ -421,31 +467,37 @@
         "muscle_pct": -0.95,
         "snatch_p95_N": 373.0,
         "snatch_max_N": 450.0,
-        "peak_N": 4755,
-        "lift_N": 3540,
+        "peak_N": 4752,
+        "lift_N": 3536,
         "ap_N": 2456,
-        "ml_N": 1172
+        "ml_N": 1163
       }
     },
     {
       "key": "upper_16cm",
       "file": "runs/upper_16cm.bin.gz",
       "group": "Upper-Bound Reference",
-      "name": "Upper-Bound Standoff (16 cm · Zero Mass) · RL",
-      "short": "16 cm Upper Bound",
-      "tag": "Theoretical Ceiling",
+      "name": "Upper-Bound Reference (16 cm · Zero Mass) · RL",
+      "short": "16 cm Reference",
+      "tag": "Massless Reference",
       "status": "reference",
       "color": "#065F46",
       "lever_cm": 16.0,
-      "stiffness_label": "20 kN/m inline spring",
+      "stiffness_label": "20 kN/m modeled compliance",
       "mass_kg": 0.0,
       "control_type": "Velocity-damped bilateral RL (3-seed mean)",
-      "summary": "Theoretical upper bound (+8 cm offset, massless): confirms our buildable 12.5 cm (+0.6 kg) suit captures ~90% of the benefit.",
-      "detail": "Reaches -7.9% total relief and -25.5% AP shear at +1.6% peak with 0 falls. Too bulky to wear daily, proving +4.5 cm (12.5 cm) is the practical sweet spot.",
+      "summary": "Massless +8 cm reference design: our buildable 12.5 cm (+0.6 kg) suit captures ~90% of its total relief (85% lift, 79% AP).",
+      "detail": "Reaches -7.9% total relief and -25.5% AP shear at +1.6% peak with 0/288 falls. Too bulky to wear daily, motivating bench-testing +4.5 cm (12.5 cm) first.",
       "stats": {
         "finishes": 224.7,
         "total_lifts": 288,
         "falls": 0,
+        "falls_each": [
+          0,
+          0,
+          0
+        ],
+        "shared_finishes": 150,
         "peak_pct": 1.61,
         "cum_pct": -7.86,
         "lift_cum_pct": -14.24,
@@ -457,7 +509,7 @@
         "peak_N": 4758,
         "lift_N": 3032,
         "ap_N": 1829,
-        "ml_N": 1004
+        "ml_N": 1011
       }
     }
   ],
@@ -470,8 +522,8 @@
       "badge": "Current Baseline",
       "owner": "Prof. Rho & Seonghwan + Control Cleanup",
       "one_liner": "Flush 8 cm cable routing with a transparent 3-line forward-only rule and firmware brake.",
-      "vs_current": "Baseline reference (212/288 lifts, -2.4% total relief, +0.3% peak)",
-      "details": "Human thoracolumbar fascia already sits 6.2 cm behind L5-S1 (Willard 2012), so an 8 cm flush cable has limited mechanical leverage. Training 4M-step RL on this exact geometry adds only -0.29% extra relief — so first physical hardware should run the simple 3-line rule.",
+      "vs_current": "Baseline reference (212/288 lifts, -2.3% shared total relief, +0.3% peak)",
+      "details": "Human lumbar paraspinal/fascia moment arm averages ~6.2 cm in supine MRI (Willard et al., 2012), so an 8 cm flush cable provides limited leverage. Training 4M-step RL on this exact geometry adds only -0.29 pp extra shared-finish relief — so first physical hardware should start with the simple 3-line rule.",
       "run_key": "cur_rule",
       "compare_with": "off"
     },
@@ -479,12 +531,12 @@
       "id": "standoff-12p5",
       "era": "winner",
       "category": "hardware",
-      "title": "Proposed +4.5 cm Collapsible Titanium Standoff (12.5 cm, +0.6 kg)",
-      "badge": "Best Buildable Upgrade",
+      "title": "Proposed +4.5 cm Collapsible Standoff (12.5 cm, +0.6 kg modeled)",
+      "badge": "Proposed Bench Test",
       "owner": "Mushfique (Inspired by Lamers & Zelik 2021)",
-      "one_liner": "Folds flat to 2 cm for walking/sitting; deploys +4.5 cm during lifts — triples total spine relief even with +0.6 kg modeled weight.",
-      "vs_current": "3× total relief (-7.1% to -9.6%), -20 to -25% shear, 0/288 falls",
-      "details": "Matches Prof. Rho's DGIST-SAIL/TailRebuilt Fusion 360 parametric layout (assembly/.f3d, parts/.step/.stl, docs/매개변수.md). Cuts lift-phase spine compression by 435-624 N and AP shear by 494-610 N at a transparent +2.2% to +3.4% peak squeeze cost.",
+      "one_liner": "Proposed collapsible +4.5 cm standoff concept (modeled with +0.6 kg torso mass) — triples shared total relief over the current rule.",
+      "vs_current": "3.0-4.1x current-rule shared total relief (-7.1% to -9.6%), -20 to -25% AP shear, 0/288 falls",
+      "details": "Planned Fusion 360 parametric concept following Prof. Rho's DGIST-SAIL/TailRebuilt layout (assembly/.f3d, parts/.step/.stl, docs/매개변수.md). Cuts shared lift compression by 435-624 N and AP shear by 494-610 N at +2.2% to +3.4% peak squeeze. Must pass a reversible instrumented bench test before rebuilding hardware.",
       "run_key": "prop_rl",
       "compare_with": "cur_rule"
     },
@@ -492,12 +544,12 @@
       "id": "soft-vest-5kn",
       "era": "winner",
       "category": "hardware",
-      "title": "Soft Vest Compliance Zero-Shot Test (5 kN/m)",
+      "title": "Soft Interface Compliance Zero-Shot Test (5 kN/m modeled)",
       "badge": "Lowest Cable Jerk",
       "owner": "Mushfique (Confirming Prof.'s Vest Intuition)",
-      "one_liner": "Soft textile compliance (5 kN/m zero-shot) cuts cable jerk to 259 N with zero loss in spine relief — measure the real vest before buying any spring.",
-      "vs_current": "Cable jerk cut almost in half (454 N w/ brake, 490 N brake off -> 259 N), identical relief to 20 kN/m",
-      "details": "A 20 kN/m inline spring is only finger-sized (15 mm stretch, 2.25 J at 300 N) and passes 100% of static pull. Soft interfaces absorb significant cable work (Yandell 2017), and our zero-shot 5 kN/m transfer matched 20 kN/m within 0.15% — so measure Seonghwan's real vest stiffness first.",
+      "one_liner": "Modeled 5 kN/m soft interface cuts cable jerk p95 to 259 N with similar total relief (-7.04%) — measure Seonghwan's vest first.",
+      "vs_current": "Cable jerk p95 cut sharply (454-490 N -> 259 N); total relief within 0.06 pp of 20 kN/m",
+      "details": "An ideal 20 kN/m spring at 300 N stretches 15 mm (2.25 J) and transmits 100% static pull. Soft textile interface compliance (motivated by ankle-exosuit measurements in Yandell et al., 2017) may already cushion impacts; we will measure Seonghwan's vest stiffness directly on the bench.",
       "run_key": "prop_softvest",
       "compare_with": "cur_rule"
     },
@@ -534,9 +586,9 @@
       "title": "Failure #2: Symmetric / Constant Upright Pulling",
       "badge": "Fixed (1 Line)",
       "owner": "Phase A Audit",
-      "one_liner": "Old symmetric |angle| control kept pulling 133–151 N while standing upright holding the box, adding +6.3% to +26.2% standing squeeze.",
-      "vs_current": "Forward-only gate cuts standing tension from 133–151 N -> 0.0 N",
-      "details": "When holding a 10 kg box upright, our simulated wearer leans backward to balance the load. A symmetric |angle| rule pulled 133 N delivered (147 N commanded, +6.3% standing squeeze on the paired 26-lift test; 151 N / +26.2% on our earlier 8 cm controller). One-line forward-only gating cuts standing pull to 0 N (real human standing lean will be measured on the lab rig).",
+      "one_liner": "Old symmetric |angle| control pulled 146 N while standing upright (-21.7° back lean), adding +24% standing squeeze and 2.6× motor heat.",
+      "vs_current": "Forward-only gate cuts standing tension from 146 N -> 0.0 N",
+      "details": "When holding a 10 kg box upright, our simulated wearer leans 21.7° backward to balance the weight. One-line forward-only gating eliminates all standing pull (we will verify real human standing lean on the lab rig).",
       "run_key": "cur_rule",
       "compare_with": "off"
     },
@@ -560,9 +612,9 @@
       "title": "Failure #4: Lift-Up Phase Force Boost (Bio-Inspired Timing)",
       "badge": "Falsified",
       "owner": "Phase B2 Probe",
-      "one_liner": "Boosting tension during upward extension pushed peak compression up to +3.1% to +4.6% because peaks come mid-lift (median ~1.0 s; only 23% in the first 0.4 s).",
+      "one_liner": "Boosting tension during upward extension pushed peak compression up to +4.6% because 77% of spine peaks happen mid-lift (~1.0 s), not at grasp.",
       "vs_current": "Higher peak squeeze and fewer completed lifts",
-      "details": "Empirical timing analysis across 48 lifts showed peak L5-S1 compression occurs mid-lift (median 1.0 s, only 23% in the first 0.4 s), refuting the intuition that grasp is the only peak window.",
+      "details": "Empirical timing analysis showed peak L5-S1 compression happens during active extension (~1.0 s), refuting the intuition that grasp is the only peak window.",
       "run_key": "prop_rl",
       "compare_with": "prop_rule_safe"
     },
@@ -573,7 +625,7 @@
       "title": "Failure #5: Trunk Pitch-Band Force Cap (45°–75°)",
       "badge": "Falsified",
       "owner": "Phase B2.5 Probe",
-      "one_liner": "Capping force in the 45°–75° lean band cut peak under 1% while losing 3–6 completed lifts, because ~40% of peaks happen past 75° stoop.",
+      "one_liner": "Capping force in the 45°–75° lean band reduced peak by only 0.80–0.88 pp (leaving peaks at +5.2% to +5.5%) while losing 3–6 lifts.",
       "vs_current": "Too narrow to protect deep asymmetric bends",
       "details": "Replaced by smooth cable-shortening velocity damping, which adapts across every lean angle without sharp cutoffs.",
       "run_key": "prop_rl",
@@ -586,7 +638,7 @@
       "title": "Failure #6: Undamped Rules (d=0) & High-Gain Low-Damping (300 N / d=90)",
       "badge": "Falsified",
       "owner": "Phase B4.5 Rule Sweep",
-      "one_liner": "All three collapsed to 164–203 finished lifts with 3 falls each — proving shortening-velocity damping is physically mandatory.",
+      "one_liner": "All three collapsed to 164–203 finished lifts with 3 falls each — showing shortening-velocity damping is critical in this plant.",
       "vs_current": "Crashes stability and wipes out relief",
       "details": "Without cable-shortening damping, rapid extension causes tension oscillations that destabilize heavy asymmetric lifts.",
       "run_key": "prop_nodamp",
@@ -596,10 +648,10 @@
       "id": "fail-clinical-rl",
       "era": "failed",
       "category": "failed",
-      "title": "Failure #7: Heavy-Damping Safety RL (d=360–380) & Tiny Wearer Adaptation",
+      "title": "Failure #7: Heavy-Damping Safety RL (d=360–380) & Small Wearer Adaptation",
       "badge": "Falsified",
       "owner": "Phase B3.5 & B4",
-      "one_liner": "Heavily damped RL lost to the simple 180 N rule (-2.9% vs -3.6% relief); small human muscle adaptation moved muscles only ~0.2%.",
+      "one_liner": "Heavily damped RL lost to the simple 180 N rule (-2.9% vs -3.6% relief); small wearer adaptation shifted peak <= 0.2 pp (AP shear 1.6 pp).",
       "vs_current": "Use the simple 180 N rule when zero peak penalty is required",
       "details": "All headline results therefore assume a conservative novice wearer with zero human adaptation required.",
       "run_key": "prop_rule_safe",
@@ -625,7 +677,7 @@
       "title": "Next Step 2 (Days 4–7): Fusion 360 Collapsible Standoff CAD (TailRebuilt Format)",
       "badge": "Next 2 Weeks",
       "owner": "CAD & 3D Print Prototype",
-      "one_liner": "Parametric <= 0.6 kg collapsible +4.5 cm standoff matching DGIST-SAIL/TailRebuilt, 3D-printed to bench-test real lumbar belt comfort (Lamers & Zelik's prototype pressed at 157 N peak).",
+      "one_liner": "Parametric <= 0.6 kg collapsible +4.5 cm standoff matching DGIST-SAIL/TailRebuilt, 3D-printed to test real lumbar belt comfort (~157 N reaction).",
       "vs_current": "Brings the +4.5 cm simulation win onto Seonghwan's physical suit",
       "details": "Delivers assembly/.f3d, parts/{.f3d,.step,.stl}, and docs/매개변수.md. Unmodeled lumbar belt pressure is verified directly on the bench before human lifting trials.",
       "run_key": "prop_rl",
@@ -650,9 +702,9 @@
       "id": "standoff",
       "label": "Collapsible Standoff (+4.5 cm)",
       "anchor": "standoff_mid",
-      "short": "12.5 cm total lever arm · <= 0.6 kg",
-      "body": "Moves the cable guide rollers 4.5 cm further behind the lower back during lifting, then folds flat to ~2 cm for walking or sitting (inspired by Lamers & Zelik, 2021). Built in Fusion 360 matching DGIST-SAIL's TailRebuilt layout.",
-      "current_note": "On the current 8 cm suit, cables sit flat on the vest/belt — barely further back than human spinal fascia (6.2 cm)."
+      "short": "12.5 cm proposed guide offset · <= 0.6 kg target",
+      "body": "Proposed collapsible bracket concept moving the cable guide rollers +4.5 cm further behind the lower back during lifting, inspired by Lamers & Zelik (2021, disengaged <2 cm, 157±7 N mechanism force in 1 wearer). Planned Fusion 360 CAD will follow DGIST-SAIL's TailRebuilt layout after a reversible bench fixture test.",
+      "current_note": "On the current 8 cm suit, cables sit flat on the vest/belt — close to human paraspinal/fascia distance (~6.2 cm supine MRI mean, Willard 2012)."
     },
     {
       "id": "l5s1",
@@ -660,47 +712,47 @@
       "anchor": "lumbar5",
       "short": "Where spine squeeze & shear peak",
       "body": "Moving the cable further behind this joint lets the suit create the same straightening torque with much less cable pull — cutting both lower-back compression and forward-back shear.",
-      "current_note": "At 8 cm, cable squeeze fights itself. At 12.5 cm (+4.5 cm), lift compression drops -435 to -624 N and forward-back shear drops -494 to -610 N."
+      "current_note": "At 8 cm, cable squeeze fights itself. At 12.5 cm (+4.5 cm), shared-finish lift compression drops -435 to -624 N and forward-back shear drops -494 to -610 N."
     },
     {
       "id": "motors",
       "label": "Dual AK80-9 Motors",
       "anchor": "motor_l",
       "short": "Independent left & right · Built-in brake",
-      "body": "Two lightweight quasi-direct-drive motors (one per side) with built-in encoders and native MIT-mode velocity damping (Kd = 2.5) as a stiff-cable backup brake. Zero EMG or load cells needed.",
-      "current_note": "Same AK80-9 motors as Seonghwan's current suit — no heavier AK10 (~950 g) motor needed."
+      "body": "Two lightweight quasi-direct-drive motors (one per side) with built-in encoders and planned MIT-mode velocity damping backup (Kd = 2.5 equivalent gain; to be bench-tested). Zero EMG or load cells needed.",
+      "current_note": "Same AK80-9 motors as Seonghwan's current suit — no heavier AK10-9 (~950 g) motor needed."
     },
     {
       "id": "vest",
       "label": "Soft Vest & Straps",
       "anchor": "shoulder_l",
       "short": "Measure real vest stiffness first",
-      "body": "Soft textile interfaces absorb significant cable loading work (Yandell 2017), and our zero-shot 5 kN/m test cut cable jerk down to 259 N with zero loss in steady lifting support. Because nobody has measured Seonghwan's vest stiffness yet, a half-day pull test comes first!",
-      "current_note": "Series compliance never weakens static lifting force; it only cushions sudden snatch spikes."
+      "body": "Soft textile exosuit interfaces introduce compliance (motivated by ankle-exosuit studies such as Yandell et al., 2017). Our zero-shot 5 kN/m simulation cut cable jerk p95 to 259 N with similar total relief — so we will measure Seonghwan's real vest stiffness on the bench first.",
+      "current_note": "Ideal series compliance transmits 100% static pull while cushioning sudden impact spikes."
     },
     {
       "id": "cables",
       "label": "Left (Blue) & Right (Orange) Cables",
       "anchor": "cable_mid_r",
       "short": "Forward-only + velocity-damped",
-      "body": "Pulls smoothly only when leaning forward (0 N upright standing) and damps sudden slack take-up. Protected by a standalone power-loss-proof mechanical force fuse (< 500 N) for IRB safety.",
+      "body": "Pulls smoothly only when leaning forward (0 N upright standing) and damps sudden slack take-up. Planned IRB safety stack includes a standalone power-loss-proof mechanical force fuse (< 500 N target) and hard drum stop.",
       "current_note": "Independent left/right control avoids fighting asymmetric twists and opens future asymmetric spine support."
     },
     {
       "id": "belt",
       "label": "Waist Belt & Lumbar Pad",
       "anchor": "belt_back",
-      "short": "Bench-test lumbar pad comfort first",
-      "body": "Anchors the lower standoff struts to the pelvis. Honest caveat: MuJoCo does not model soft-tissue skin comfort (Lamers & Zelik's extension mechanism pressed with 157 N at peak in their 1-wearer prototype), so bench-testing belt padding is our first hardware check.",
-      "current_note": "Low-profile padding distributes load cleanly across the sacrum and iliac crest."
+      "short": "Bench-test lumbar pressure first",
+      "body": "Anchors the lower standoff struts to the pelvis. Honest caveat: MuJoCo does not model soft-tissue interface pressure or slip (Lamers & Zelik reported 157±7 N mechanism force in 1 wearer), so bench-testing belt padding and pressure distribution is mandatory before human lifting.",
+      "current_note": "Padded pelvic anchor distributes load across the sacrum and iliac crest."
     },
     {
       "id": "cuffs",
       "label": "Thigh Cuffs & Pulleys",
       "anchor": "thigh_l",
       "short": "Already assists the hip joint",
-      "body": "Because both back cables route past the buttocks down to the thigh cuffs, the suit already crosses and assists hip extension — letting us defer heavy knee actuators for now.",
-      "current_note": "No extra weight added to the knees or shins, keeping normal walking effortless."
+      "body": "Because both back cables route past the buttocks down to the thigh cuffs, the suit already crosses and assists hip extension — letting us defer knee actuators for now.",
+      "current_note": "No extra weight added to the knees or shins."
     }
   ],
   "glossary": {
@@ -713,32 +765,5 @@
     "finishes": "Completed Lifts & Falls: Out of 288 heavy 3D unseen lifts, how many our simulated wearer completes without dropping the box or falling. Measures controller stability across tough postures."
   },
   "default_left": "cur_rule",
-  "default_right": "prop_rl",
-  "default_posture": "twisted_squat",
-  "postures": [
-    {
-      "key": "twisted_squat",
-      "dir": "",
-      "short": "Deep Twisted Squat",
-      "desc": "Low 27 cm box · deep knees · −14° twist, +9° side bend (10 kg)"
-    },
-    {
-      "key": "sym_squat",
-      "dir": "sym_squat/",
-      "short": "Symmetric Front Squat",
-      "desc": "Mid 42 cm box · 0° straight ahead · deep knees (10 kg)"
-    },
-    {
-      "key": "deep_stoop_opp",
-      "dir": "deep_stoop_opp/",
-      "short": "Deep Opposite-Twist",
-      "desc": "Low 27 cm box · deep stoop · +14° twist, −9° side bend (10 kg)"
-    },
-    {
-      "key": "straight_twist",
-      "dir": "straight_twist/",
-      "short": "Straight-Leg +29° Twist",
-      "desc": "Low 27 cm box · straight knees · +29° twist, +17° bend (10 kg)"
-    }
-  ]
+  "default_right": "prop_rl"
 }
