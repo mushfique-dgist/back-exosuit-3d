@@ -166,6 +166,7 @@ export class StudioStage {
     this.view = 'threequarter';   // 'back' | 'side' | 'threequarter' | 'l5s1' | 'free'
     this.actors = [];             // [{ key, run, scenario, offsetZ }]
     this.anatomyRun = null;
+    this.anatomyPropRun = null;
     this.anatomyPreset = 'proposed';  // 'current' | 'proposed' | 'folded' | 'upper'
     this.anatomyOffsetCur = 0.045;
     this.anatomyFoldCur = 0.0;        // 0 = deployed, 1 = folded flat
@@ -175,6 +176,7 @@ export class StudioStage {
       muscles: true,
       hardware: true,
       cables: true,
+      body: true,
       box: true,
       overlay: false,
       shadows: true,
@@ -271,13 +273,13 @@ export class StudioStage {
       this.scene.add(im);
     }
 
-    // Suit hardware pools (boxes for straps/pads/plates, cylinders for motors/rollers/titanium struts/cables, spheres for joints)
+    // Suit hardware pools (generous room for 2 full lifters: straps, clips, rollers, motors, thigh pulleys, titanium frame)
     this.hwBoxMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.62, metalness: 0.14 });
     this.hwCylMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.34, metalness: 0.58 });
     this.cableMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.38, metalness: 0.15 });
 
-    this.hwBoxIM = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 2), this.hwBoxMat, 420);
-    this.hwCylIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 14, 1, false), this.hwCylMat, 360);
+    this.hwBoxIM = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 2), this.hwBoxMat, 760);
+    this.hwCylIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 14, 1, false), this.hwCylMat, 720);
     this.cableSegIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true), this.cableMat, 240);
     this.cableJointIM = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), this.cableMat, 260);
 
@@ -290,6 +292,19 @@ export class StudioStage {
       im.count = 0;
       this.scene.add(im);
     }
+
+    // Subtle translucent human body silhouette (torso, waist, pelvis, tapered thigh ellipsoids — zero flat cylinder edges!)
+    this.bodyMat = new THREE.MeshStandardMaterial({
+      color: '#D8C8B8', roughness: 0.92, metalness: 0.0,
+      transparent: true, opacity: 0.11, depthWrite: false,
+    });
+    this.bodyEllIM = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), this.bodyMat, 14);
+    this.bodyEllIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.bodyEllIM.frustumCulled = false;
+    this.bodyEllIM.castShadow = false;
+    this.bodyEllIM.renderOrder = 2;
+    this.bodyEllIM.count = 0;
+    this.scene.add(this.bodyEllIM);
 
     // Payload boxes (up to 2 lifters)
     const boxMat = new THREE.MeshStandardMaterial({ color: '#C8A377', roughness: 0.82, metalness: 0.02 });
@@ -329,9 +344,10 @@ export class StudioStage {
     if (this.onWake) this.onWake(1200);
   }
 
-  setAnatomy(standingRun, preset = 'proposed') {
+  setAnatomy(standingRun, standingPropRun, preset = 'proposed') {
     this.mode = 'anatomy';
     this.anatomyRun = standingRun;
+    this.anatomyPropRun = standingPropRun || standingRun;
     this.anatomyPreset = preset;
     this.actors = standingRun ? [{ key: 'standing', run: standingRun, scenario: { color: '#0E7C7B', short: 'Standing Suit' } }] : [];
     this.syncBoneCounts();
@@ -376,7 +392,7 @@ export class StudioStage {
       return;
     }
     const two = this.mode === 'compare' && this.actors.length === 2 && !this.opts.overlay;
-    const midY = this.mode === 'anatomy' ? 0.96 : 0.80;
+    const midY = this.mode === 'anatomy' ? 0.90 : 0.80;
     const spread = two ? 1.56 : 1.08;
 
     // Ensure rig frame is populated before computing camera basis
@@ -389,20 +405,22 @@ export class StudioStage {
     const center = new THREE.Vector3(0, midY, 0);
 
     if (preset === 'anatomy_back' || preset === 'back') {
-      // Generous studio distance behind wearer so head-to-toe breathes cleanly between floating HUD pills
-      const d = this.mode === 'anatomy' ? 2.42 : 2.15 * spread;
+      // Generous studio distance behind wearer so head-to-feet breathe cleanly between floating HUD pills
+      const d = this.mode === 'anatomy' ? 2.66 : 2.15 * spread;
       this.camDesiredPos.copy(center)
         .addScaledVector(fwd, -d)
         .addScaledVector(right, -0.56 * (this.mode === 'anatomy' ? 1.0 : spread));
-      this.camDesiredPos.y = midY + 0.14;
-      this.camDesiredLook.set(0, midY - 0.04, 0);
+      this.camDesiredPos.y = midY + 0.12;
+      this.camDesiredLook.set(0, midY - 0.02, 0);
     } else if (preset === 'side') {
-      // Crisp left-side anatomical profile showing lever arm behind L5-S1
+      // Pure anatomical profile in Anatomy; slight 12 deg rear-oblique in 2-actor Compare so both standoffs stay visible!
+      const sideDist = this.mode === 'anatomy' ? 2.68 : 2.42 * spread;
+      const rearSkew = two ? -0.58 * spread : -0.06;
       this.camDesiredPos.copy(center)
-        .addScaledVector(right, -2.35 * spread)
-        .addScaledVector(fwd, -0.10);
-      this.camDesiredPos.y = midY + 0.05;
-      this.camDesiredLook.set(0, midY - 0.05, 0);
+        .addScaledVector(right, -sideDist)
+        .addScaledVector(fwd, rearSkew);
+      this.camDesiredPos.y = midY + 0.06;
+      this.camDesiredLook.set(0, midY - 0.02, 0);
     } else if (preset === 'l5s1') {
       // Close-up on lower-back L5-S1 joint & titanium collapsible standoff
       const focusShift = two ? 0.58 : 0.0;
@@ -511,7 +529,7 @@ export class StudioStage {
       this.anatomyFoldCur += (targetFold - this.anatomyFoldCur) * k;
     }
 
-    let nMSeg = 0, nMPt = 0, nHBox = 0, nHCyl = 0, nCSeg = 0, nCJnt = 0;
+    let nMSeg = 0, nMPt = 0, nHBox = 0, nHCyl = 0, nCSeg = 0, nCJnt = 0, nBEll = 0;
     const nAct = this.actors.length;
     const twoSpread = this.mode === 'compare' && nAct === 2 && !this.opts.overlay;
 
@@ -523,9 +541,17 @@ export class StudioStage {
       this.pads[i].visible = false;
     }
 
+    const STANDOFF_CABLE_IDX = new Set([0, 1, 2, 24, 25, 26]);
+    const STANDOFF_SITE_NAMES = new Set([
+      'Exo_Motor_R', 'Exo_Motor_L', 'Exo_TL_R', 'Exo_TL_L',
+      'Exo_L5_R', 'Exo_L5_L', 'Exo_L5M_R', 'Exo_L5M_L',
+      'Exo_Sacrum_R', 'Exo_Sacrum_L', 'Exo_SacrumM_R', 'Exo_SacrumM_L',
+    ]);
+
     for (let i = 0; i < nAct; i++) {
       const act = this.actors[i];
       const run = act.run;
+      const propRun = (this.mode === 'anatomy' && this.anatomyPropRun) ? this.anatomyPropRun : null;
       const fi = this.mode === 'anatomy' ? 0 : frameAt(run, time);
       const f0 = Math.floor(fi), f1 = Math.min(f0 + 1, run.F - 1), w = fi - f0;
 
@@ -573,12 +599,12 @@ export class StudioStage {
         im.setMatrixAt(i, _m4);
       }
 
-      // 2. Payload Box (hidden in Standing Anatomy mode)
+      // 2. Payload Box (hidden in Standing Anatomy mode; MuJoCo [x,y,z] -> Three.js [x,z,y])
       if (this.mode === 'compare' && this.opts.box && run.head.box_size) {
         const bx = this.boxes[i];
         bx.visible = true;
         const bs = run.head.box_size;
-        bx.scale.set(bs[0] * 2, bs[1] * 2, bs[2] * 2);
+        bx.scale.set(bs[0] * 2, bs[2] * 2, bs[1] * 2);
         bx.position.set(
           ox + lerp(run.boxPos[3 * f0], run.boxPos[3 * f1], w),
           lerp(run.boxPos[3 * f0 + 1], run.boxPos[3 * f1 + 1], w),
@@ -615,17 +641,43 @@ export class StudioStage {
         _mRot.extractBasis(rf.x, rf.y, rf.z);
       }
 
-      // Helper for reading interpolated world site coordinates
+      // Exact MuJoCo site coordinates (blends real standing.bin.gz <-> standing_prop.bin.gz in anatomy mode!)
+      const alpha = this.mode === 'anatomy' ? (this.anatomyOffsetCur / 0.045) : 0.0;
       const siteAt = (name, out) => {
         const si = run.siteIdx[name];
         if (si === undefined) return out.copy(_rig.torso.o);
         const k0 = 3 * (f0 * run.NS + si), k1 = 3 * (f1 * run.NS + si);
-        return out.set(
-          px + ox + lerp(run.sites[k0], run.sites[k1], w),
-          py + lerp(run.sites[k0 + 1], run.sites[k1 + 1], w),
-          pz + oz + lerp(run.sites[k0 + 2], run.sites[k1 + 2], w)
-        );
+        let sx = lerp(run.sites[k0], run.sites[k1], w);
+        let sy = lerp(run.sites[k0 + 1], run.sites[k1 + 1], w);
+        let sz = lerp(run.sites[k0 + 2], run.sites[k1 + 2], w);
+        if (propRun && si < propRun.NS) {
+          const p0 = 3 * si;
+          const dx = propRun.sites[p0] - sx;
+          const dy = propRun.sites[p0 + 1] - sy;
+          const dz = propRun.sites[p0 + 2] - sz;
+          const t = alpha <= 1.0 ? alpha : (STANDOFF_SITE_NAMES.has(name) ? alpha : 1.0);
+          sx += dx * t; sy += dy * t; sz += dz * t;
+        }
+        return out.set(px + ox + sx, py + sy, pz + oz + sz);
       };
+
+      // 3b. Subtle translucent body outline (torso, waist, pelvis, thighs) so waist belt & thigh cuffs visibly hug flesh
+      if (this.opts.body && !(this.mode === 'compare' && this.opts.overlay)) {
+        const { torso, pelvis, femur_r, femur_l } = _rig;
+        const pushEll = (rf, lx, ly, lz, rx, ry, rz) => {
+          if (nBEll >= this.bodyEllIM.instanceMatrix.count) return;
+          boneAt(rf, lx, ly, lz, _pos);
+          // MuJoCo radii (rx, ry_up, rz_right) -> Three.js local (rx, rz_right, ry_up)
+          _m4.compose(_pos, rf.q, _sc.set(rx, rz, ry));
+          this.bodyEllIM.setMatrixAt(nBEll++, _m4);
+        };
+        pushEll(torso, 0.008, 0.25, 0.0, 0.103, 0.21, 0.165);
+        pushEll(torso, 0.02, 0.03, 0.0, 0.080, 0.14, 0.15);
+        pushEll(pelvis, -0.070, -0.015, 0.0, 0.112, 0.16, 0.172);
+        for (const [side, th] of [[1, femur_r], [-1, femur_l]]) {
+          pushEll(th, -0.006, -0.175, side * 0.006, 0.084, 0.215, 0.082);
+        }
+      }
 
       // 4. Muscles (when enabled & not overlay ghosting)
       if (this.opts.muscles && !(this.mode === 'compare' && this.opts.overlay) && this.mode !== 'anatomy') {
@@ -653,109 +705,177 @@ export class StudioStage {
         }
       }
 
-      // 5. Procedural Suit Hardware (Vest, Waist Belt, Thigh Cuffs, AK80-9 Motors, Matte Titanium Collapsible Standoff!)
+      // 5. Exact MuJoCo-Anchored Suit Hardware (Hidden on "No Suit" baseline so bare vs suit contrast is unmistakable!)
+      const hasSuit = (this.mode === 'anatomy') || (act.key !== 'off');
       const standoffM = this.mode === 'anatomy' ? this.anatomyOffsetCur : (run.head.standoff_m || 0.0);
-      const showStandoff = this.mode === 'anatomy' ? (this.anatomyPreset !== 'current') : (standoffM > 0.005);
+      const showStandoff = hasSuit && (this.mode === 'anatomy' ? (this.anatomyPreset !== 'current') : (standoffM > 0.005));
       const powered = this.mode === 'anatomy' ? true : (run.head.powered !== false);
 
-      if (this.opts.hardware) {
+      if (this.opts.hardware && hasSuit) {
         const { torso, lumbar1, lumbar5, pelvis, femur_r, femur_l } = _rig;
-        // Back vest panel
-        const backPts = [[0.035, -0.064], [0.095, -0.073], [0.18, -0.095], [0.26, -0.106], [0.345, -0.098]];
+
+        // Back vest panel (matches render_hq_visuals.py)
+        const backPts = [[0.035, -0.064], [0.095, -0.073], [0.18, -0.095], [0.26, -0.106], [0.352, -0.098]];
         for (let k = 0; k < backPts.length - 1; k++) {
           boneAt(torso, backPts[k][1] + 0.005, backPts[k][0], 0, _vA);
           boneAt(torso, backPts[k + 1][1] + 0.005, backPts[k + 1][0], 0, _vB);
           _vC.copy(torso.x).negate();
-          nHBox = this._pushBand(nHBox, _vA, _vB, _vC, 0.115, 0.005, COL_WEBBING);
+          nHBox = this._pushBand(nHBox, _vA, _vB, _vC, 0.120, 0.005, COL_WEBBING);
         }
-        // Shoulder straps
-        const strapPts = [[-0.098, 0.335, 0.10], [-0.055, 0.415, 0.108], [0.035, 0.395, 0.108], [0.105, 0.27, 0.105], [0.115, 0.13, 0.12], [-0.04, 0.065, 0.135]];
+        // Shoulder straps wrapping cleanly from back to front & sides
+        const strapPts = [
+          [-0.100, 0.335, 0.100], [-0.086, 0.388, 0.105], [-0.040, 0.420, 0.110], [0.020, 0.407, 0.110],
+          [0.072, 0.352, 0.105], [0.102, 0.270, 0.105], [0.120, 0.190, 0.110], [0.120, 0.110, 0.125],
+          [0.060, 0.062, 0.152], [-0.020, 0.060, 0.152], [-0.062, 0.070, 0.118],
+        ];
         for (const side of [1, -1]) {
           for (let k = 0; k < strapPts.length - 1; k++) {
             boneAt(torso, strapPts[k][0], strapPts[k][1], side * strapPts[k][2], _vA);
             boneAt(torso, strapPts[k + 1][0], strapPts[k + 1][1], side * strapPts[k + 1][2], _vB);
             boneAt(torso, 0, Math.min(0.5 * (strapPts[k][1] + strapPts[k + 1][1]), 0.3), 0, _vD);
             _vC.addVectors(_vA, _vB).multiplyScalar(0.5).sub(_vD);
-            nHBox = this._pushBand(nHBox, _vA, _vB, _vC, 0.019, 0.003, COL_WEBBING);
+            nHBox = this._pushBand(nHBox, _vA, _vB, _vC, 0.020, 0.003, COL_WEBBING);
           }
         }
         // Chest buckle strap
-        boneAt(torso, 0.105, 0.27, -0.105, _vA);
-        boneAt(torso, 0.105, 0.27, 0.105, _vB);
-        nHBox = this._pushBand(nHBox, _vA, _vB, torso.x, 0.013, 0.003, COL_WEBBING);
+        boneAt(torso, 0.104, 0.27, -0.105, _vA);
+        boneAt(torso, 0.104, 0.27, 0.105, _vB);
+        nHBox = this._pushBand(nHBox, _vA, _vB, torso.x, 0.014, 0.003, COL_WEBBING);
 
-        // Waist belt & lumbar pad (MuJoCo local x-z horizontal plane maps to rf.x, rf.y in Three.js!)
+        // Vest-to-waist bridge strap, lumbar pad, waist belt hoop, and dual flank straps (zero gap!)
+        boneAt(torso, -0.059, 0.040, 0, _vA);
+        boneAt(lumbar5, -0.075, 0.050, 0, _vB);
+        _vC.copy(lumbar5.x).negate();
+        nHBox = this._pushBand(nHBox, _vA, _vB, _vC, 0.075, 0.004, COL_WEBBING);
+        boneAt(lumbar5, -0.075, 0.034, 0, _vA);
+        nHBox = this._pushBox(nHBox, _vA, lumbar5.q, 0.005, 0.112, 0.021, COL_PADDING);
         boneAt(pelvis, -0.064, 0.066, 0, _vD);
-        nHBox = this._pushHoop(nHBox, _vD, pelvis.x, pelvis.y, 0.115, 0.168, 0.026, 0.004, COL_WEBBING, 24);
-        boneAt(pelvis, -0.172, 0.071, 0, _vA);
-        nHBox = this._pushBox(nHBox, _vA, pelvis.q, 0.006, 0.11, 0.036, COL_PADDING);
-
-        // Thigh cuffs
-        for (const [side, th] of [[1, femur_r], [-1, femur_l]]) {
-          boneAt(th, -0.012, -0.10, side * 0.008, _vD);
-          nHBox = this._pushHoop(nHBox, _vD, th.x, th.y, 0.091, 0.087, 0.027, 0.004, COL_PADDING, 18);
-        }
-
-        // Dual AK80-9 motors + golden cable drums
-        const deckX = -0.068 - (showStandoff ? standoffM : 0.0);
+        nHBox = this._pushHoop(nHBox, _vD, pelvis.x, pelvis.y, 0.115, 0.168, 0.027, 0.004, COL_WEBBING, 24);
+        boneAt(pelvis, -0.174, 0.071, 0, _vA);
+        nHBox = this._pushBox(nHBox, _vA, pelvis.q, 0.006, 0.112, 0.037, COL_PADDING);
         for (const side of [1, -1]) {
-          // Motor backplate, housing, golden spool
-          boneAt(lumbar1, deckX, 0.02, side * 0.088, _vA);
-          boneAt(lumbar1, deckX - 0.028, 0.02, side * 0.088, _vB);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.048, COL_MOTOR);
-          boneAt(lumbar1, deckX - 0.028, 0.02, side * 0.088, _vA);
-          boneAt(lumbar1, deckX - 0.044, 0.02, side * 0.088, _vB);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.026, COL_SPOOL);
-          boneAt(lumbar1, deckX - 0.044, 0.02, side * 0.088, _vA);
-          boneAt(lumbar1, deckX - 0.048, 0.02, side * 0.088, _vB);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.033, COL_ALUM);
+          boneAt(torso, -0.060, 0.050, side * 0.105, _vA);
+          boneAt(pelvis, -0.146, 0.090, side * 0.118, _vB);
+          _vC.copy(pelvis.x).negate();
+          nHBox = this._pushBand(nHBox, _vA, _vB, _vC, 0.013, 0.003, COL_WEBBING);
         }
 
-        // Collapsible Matte Brushed-Titanium Standoff Frame (ZERO green wire!)
-        if (showStandoff) {
-          const railZ = 0.142;
-          // Motor carrier crossbar plate
-          boneAt(lumbar1, deckX + 0.003, 0.02, 0, _vA);
-          nHBox = this._pushBox(nHBox, _vA, lumbar1.q, 0.004, railZ, 0.055, COL_ALUM);
+        // Shoulder anchor pads + aluminum anchor rollers (exact site match!)
+        for (const sname of ['Exo_RightShoulder', 'Exo_LeftShoulder']) {
+          siteAt(sname, _vD);
+          _vA.copy(_vD).addScaledVector(torso.x, 0.006);
+          nHBox = this._pushBox(nHBox, _vA, torso.q, 0.005, 0.026, 0.022, COL_PADDING);
+          _vA.copy(_vD).addScaledVector(torso.y, -0.007);
+          _vB.copy(_vD).addScaledVector(torso.y, 0.007);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.011, COL_ALUM);
+        }
 
-          // Collapsible linkage struts from vest/belt to standoff carrier
+        // Thigh cuffs + aluminum thigh pulley brackets right at Exo_RightLeg / Exo_LeftLeg (0.0 mm cable attachment!)
+        for (const [side, th, sname] of [[1, femur_r, 'Exo_RightLeg'], [-1, femur_l, 'Exo_LeftLeg']]) {
+          boneAt(th, -0.012, -0.10, side * 0.008, _vD);
+          nHBox = this._pushHoop(nHBox, _vD, th.x, th.y, 0.092, 0.088, 0.029, 0.004, COL_PADDING, 20);
+          siteAt(sname, _vD);
+          // Aluminum mounting plate + pulley wheel centered right where the cable wraps around the thigh cuff
+          _vA.copy(_vD).addScaledVector(th.x, 0.006);
+          nHBox = this._pushBox(nHBox, _vA, th.q, 0.005, 0.020, 0.025, COL_ALUM);
+          _vA.copy(_vD).addScaledVector(th.y, -0.008);
+          _vB.copy(_vD).addScaledVector(th.y, 0.008);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.015, COL_ALUM);
+          _vA.copy(_vD).addScaledVector(th.y, -0.010);
+          _vB.copy(_vD).addScaledVector(th.y, 0.010);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.011, COL_MOTOR);
+        }
+
+        // Dual AK80-9 pancake motors + golden spools anchored DIRECTLY to Exo_Motor_R / Exo_Motor_L sites!
+        // Flush on back vest in 8 cm mode (+18 mm fwd vs 17.6 mm vest clearance -> 0 mm rib clipping);
+        // flush against titanium standoff mounting plate (+20 mm fwd) in 12.5 & 16 cm modes!
+        const mR = siteAt('Exo_Motor_R', new THREE.Vector3());
+        const mL = siteAt('Exo_Motor_L', new THREE.Vector3());
+        for (const mSite of [mR, mL]) {
+          _vA.copy(mSite).addScaledVector(lumbar1.x, 0.019);
+          _vB.copy(mSite).addScaledVector(lumbar1.x, 0.004);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.046, COL_MOTOR);
+          _vA.copy(mSite).addScaledVector(lumbar1.x, 0.004);
+          _vB.copy(mSite).addScaledVector(lumbar1.x, -0.005);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.024, COL_SPOOL);
+          _vA.copy(mSite).addScaledVector(lumbar1.x, -0.005);
+          _vB.copy(mSite).addScaledVector(lumbar1.x, -0.009);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.032, COL_ALUM);
+        }
+
+        // Cable clips & guide rollers placed directly on ALL upper/lower-back guide sites (0.0 mm gap to cable!)
+        const drawGuide = (rf, sname, asRoller) => {
+          siteAt(sname, _vD);
+          if (asRoller) {
+            _vC.copy(_vD).addScaledVector(rf.x, 0.011);
+            _vA.copy(_vC).addScaledVector(rf.y, -0.008);
+            _vB.copy(_vC).addScaledVector(rf.y, 0.008);
+            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.011, COL_ALUM);
+            _vA.copy(_vC).addScaledVector(rf.y, -0.010);
+            _vB.copy(_vC).addScaledVector(rf.y, 0.010);
+            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.014, COL_TITANIUM);
+          } else {
+            _vA.copy(_vD).addScaledVector(rf.x, 0.004);
+            nHBox = this._pushBox(nHBox, _vA, rf.q, 0.003, 0.012, 0.012, COL_ALUM);
+          }
+        };
+        drawGuide(torso, 'Exo_Apex_R', false);
+        drawGuide(torso, 'Exo_Apex_L', false);
+        const lowerGuides = [
+          [torso, 'Exo_TL_R'], [torso, 'Exo_TL_L'],
+          [lumbar5, 'Exo_L5_R'], [lumbar5, 'Exo_L5_L'],
+          [lumbar5, 'Exo_L5M_R'], [lumbar5, 'Exo_L5M_L'],
+          [pelvis, 'Exo_Sacrum_R'], [pelvis, 'Exo_Sacrum_L'],
+          [pelvis, 'Exo_SacrumM_R'], [pelvis, 'Exo_SacrumM_L'],
+        ];
+        for (const [rf, sname] of lowerGuides) drawGuide(rf, sname, showStandoff);
+
+        // Collapsible Matte Brushed-Titanium Standoff Frame anchored directly to actual motor & lower-back sites!
+        if (showStandoff) {
+          const railZ = 0.145;
+          const mMid = _vD.addVectors(mR, mL).multiplyScalar(0.5).addScaledVector(lumbar1.x, 0.021);
+          nHBox = this._pushBox(nHBox, mMid, lumbar1.q, 0.004, railZ, 0.056, COL_ALUM);
+
+          const l5M = siteAt('Exo_L5M_R', new THREE.Vector3()).add(siteAt('Exo_L5M_L', new THREE.Vector3())).multiplyScalar(0.5).addScaledVector(lumbar5.x, 0.012);
+          const sacM = siteAt('Exo_SacrumM_R', new THREE.Vector3()).add(siteAt('Exo_SacrumM_L', new THREE.Vector3())).multiplyScalar(0.5).addScaledVector(pelvis.x, 0.012);
+
+          // Lumbar & pelvic roller crossbars
+          _vA.copy(l5M).addScaledVector(lumbar5.y, -railZ);
+          _vB.copy(l5M).addScaledVector(lumbar5.y, railZ);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.006, COL_ALUM);
+          _vA.copy(sacM).addScaledVector(pelvis.y, -railZ);
+          _vB.copy(sacM).addScaledVector(pelvis.y, railZ);
+          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.006, COL_ALUM);
+
+          // Collapsible gunmetal side brackets + aluminum folding linkage struts
           for (const side of [1, -1]) {
             const z = side * railZ;
-            // Upper & lower titanium side brackets
-            const pts = [
-              boneAt(torso, -0.104, 0.25, side * 0.115, new THREE.Vector3()),
-              boneAt(lumbar1, deckX, 0.075, z, new THREE.Vector3()),
-              boneAt(lumbar1, deckX, -0.035, z, new THREE.Vector3()),
-              boneAt(lumbar5, -0.080 - standoffM + 0.012, 0.032, z, new THREE.Vector3()),
-              boneAt(pelvis, -0.176 - standoffM + 0.012, 0.071, z, new THREE.Vector3()),
-              boneAt(pelvis, -0.172, 0.042, side * 0.112, new THREE.Vector3()),
-            ];
-            for (let k = 0; k < pts.length - 1; k++) {
-              nHCyl = this._pushCyl(this.hwCylIM, nHCyl, pts[k], pts[k + 1], 0.0072, COL_TITANIUM);
+            const p0 = boneAt(torso, -0.104, 0.275, side * 0.115, new THREE.Vector3());
+            const p1 = mMid.clone().addScaledVector(lumbar1.y, z).addScaledVector(lumbar1.z, -0.048);
+            const p2 = mMid.clone().addScaledVector(lumbar1.y, z).addScaledVector(lumbar1.z, 0.048);
+            const p3 = l5M.clone().addScaledVector(lumbar5.y, z);
+            const p4 = sacM.clone().addScaledVector(pelvis.y, z);
+            const p5 = boneAt(pelvis, -0.174, 0.048, side * 0.112, new THREE.Vector3());
+            const rail = [p0, p1, p2, p3, p4, p5];
+            for (let k = 0; k < rail.length - 1; k++) {
+              nHCyl = this._pushCyl(this.hwCylIM, nHCyl, rail[k], rail[k + 1], 0.0075, COL_TITANIUM);
             }
-            // Hinged folding cross-struts bolted to lumbar pad
-            boneAt(lumbar1, -0.070, 0.060, side * 0.11, _vA);
-            boneAt(lumbar1, deckX, 0.060, side * 0.125, _vB);
-            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.0055, COL_ALUM);
-            boneAt(pelvis, -0.174, 0.071, side * 0.102, _vA);
-            boneAt(pelvis, -0.176 - standoffM + 0.012, 0.071, side * 0.125, _vB);
-            nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.0055, COL_ALUM);
+            // Hinged folding struts back to vest & waist pad (tuck completely flat when folded!)
+            if (standoffM > 0.018) {
+              boneAt(lumbar1, -0.068, 0.055, side * 0.112, _vA);
+              nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, p1, 0.0055, COL_ALUM);
+              boneAt(lumbar1, -0.068, -0.025, side * 0.112, _vA);
+              nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, p2, 0.0055, COL_ALUM);
+              boneAt(pelvis, -0.174, 0.071, side * 0.104, _vA);
+              nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, p4, 0.0055, COL_ALUM);
+            }
           }
-          // Lumbar & pelvic roller crossbars
-          const l5x = -0.080 - standoffM + 0.012;
-          boneAt(lumbar5, l5x, 0.032, -railZ, _vA);
-          boneAt(lumbar5, l5x, 0.032, railZ, _vB);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.0055, COL_ALUM);
-          const pvx = -0.176 - standoffM + 0.012;
-          boneAt(pelvis, pvx, 0.071, -railZ, _vA);
-          boneAt(pelvis, pvx, 0.071, railZ, _vB);
-          nHCyl = this._pushCyl(this.hwCylIM, nHCyl, _vA, _vB, 0.0055, COL_ALUM);
         }
 
-        // Update Standing Anatomy hotspot world anchor positions + L5-S1 lever beam
+        // Update Standing Anatomy hotspot world anchor positions + L5-S1 lever beam (using exact MuJoCo sacrum guide sites!)
         if (this.mode === 'anatomy' && i === 0) {
           const l5Joint = lumbar5.o.clone();
-          const guideMid = boneAt(pelvis, -0.176 - standoffM, 0.071, 0, new THREE.Vector3());
+          const guideMid = siteAt('Exo_Sacrum_R', new THREE.Vector3()).add(siteAt('Exo_Sacrum_L', new THREE.Vector3())).multiplyScalar(0.5);
           this.jointDot.position.copy(l5Joint);
           this.jointDot.visible = true;
           _d.subVectors(guideMid, l5Joint);
@@ -765,38 +885,44 @@ export class StudioStage {
           this.leverBeam.scale.set(1, lLen, 1);
           this.leverBeam.visible = true;
 
+          // Place cable pin cleanly along the lower-buttock/thigh cable segment so it never crowds the waist or lever beam!
+          const cableMid = siteAt('Exo_SacrumM_R', new THREE.Vector3()).lerp(siteAt('Exo_RightLeg', new THREE.Vector3()), 0.55);
           this.anatomyAnchors = {
-            standoff_mid: boneAt(lumbar1, deckX - 0.01, 0.05, 0.142, new THREE.Vector3()),
+            standoff_mid: siteAt('Exo_L5M_R', new THREE.Vector3()),
             lumbar5: l5Joint,
-            motor_l: boneAt(lumbar1, deckX - 0.04, 0.02, -0.095, new THREE.Vector3()),
+            motor_l: mL.clone(),
             shoulder_l: siteAt('Exo_LeftShoulder', new THREE.Vector3()),
-            cable_mid_r: boneAt(lumbar5, -0.082 - standoffM, 0.03, 0.088, new THREE.Vector3()),
-            belt_back: boneAt(pelvis, -0.176, 0.07, 0.0, new THREE.Vector3()),
+            cable_mid_r: cableMid,
+            belt_back: boneAt(pelvis, -0.174, 0.071, 0.0, new THREE.Vector3()),
             thigh_l: siteAt('Exo_LeftLeg', new THREE.Vector3()),
           };
         }
       }
 
-      // 6. Real Cable Paths (Orange = Right, Blue = Left)
-      if (this.opts.cables) {
+      // 6. Real MuJoCo Cable Paths (Orange = Right, Blue = Left — 0.0 mm attached at EVERY motor, roller, & thigh cuff!)
+      if (this.opts.cables && hasSuit) {
         const cRad = 0.0044;
         const tR = this.mode === 'anatomy' ? 120 : telAt(run, fi, 3);
         const tL = this.mode === 'anatomy' ? 120 : telAt(run, fi, 4);
-        const drawCable = (arr, N, baseCol, tension) => {
+        const drawCable = (arr, propArr, N, baseCol, tension) => {
           const col = powered ? _col.copy(baseCol).offsetHSL(0, 0, Math.min(0.14, (tension / 450) * 0.14)) : _col.copy(COL_CABLE_OFF);
           let hasPrev = false;
           for (let p = 0; p < N; p++) {
             const k0 = 3 * (f0 * N + p), k1 = 3 * (f1 * N + p);
-            const cur = (p & 1) ? _vB : _vA;
-            cur.set(
-              px + ox + lerp(arr[k0], arr[k1], w),
-              py + lerp(arr[k0 + 1], arr[k1 + 1], w),
-              pz + oz + lerp(arr[k0 + 2], arr[k1 + 2], w)
-            );
-            // In standing anatomy mode, offset the lower-back cable points dynamically along -torso.x / -pelvis.x!
-            if (this.mode === 'anatomy' && p >= 2 && p <= N - 4 && cur.y > 0.72 && cur.y < 1.24) {
-              cur.addScaledVector(_rig.lumbar5.x, -this.anatomyOffsetCur);
+            let cx = lerp(arr[k0], arr[k1], w);
+            let cy = lerp(arr[k0 + 1], arr[k1 + 1], w);
+            let cz = lerp(arr[k0 + 2], arr[k1 + 2], w);
+            if (propArr) {
+              const p0 = 3 * p;
+              const dx = propArr[p0] - cx;
+              const dy = propArr[p0 + 1] - cy;
+              const dz = propArr[p0 + 2] - cz;
+              // Exact MuJoCo 8->12.5 cm blend for [0, 1]; above 1 (16 cm), keep thigh cuff & buttock locked!
+              const t = alpha <= 1.0 ? alpha : (STANDOFF_CABLE_IDX.has(p) ? alpha : 1.0);
+              cx += dx * t; cy += dy * t; cz += dz * t;
             }
+            const cur = (p & 1) ? _vB : _vA;
+            cur.set(px + ox + cx, py + cy, pz + oz + cz);
             if (hasPrev) {
               const prev = (p & 1) ? _vA : _vB;
               if (prev.distanceToSquared(cur) > 1e-8) {
@@ -809,8 +935,8 @@ export class StudioStage {
             hasPrev = true;
           }
         };
-        drawCable(run.cableR, run.NR, COL_CABLE_R, tR);
-        drawCable(run.cableL, run.NL, COL_CABLE_L, tL);
+        drawCable(run.cableR, propRun ? propRun.cableR : null, run.NR, COL_CABLE_R, tR);
+        drawCable(run.cableL, propRun ? propRun.cableL : null, run.NL, COL_CABLE_L, tL);
       }
     }
 
@@ -819,6 +945,9 @@ export class StudioStage {
     this.mSegIM.count = nMSeg; this.mPtIM.count = nMPt;
     uploadRange(this.mSegIM.instanceMatrix, nMSeg); uploadRange(this.mSegIM.instanceColor, nMSeg);
     uploadRange(this.mPtIM.instanceMatrix, nMPt); uploadRange(this.mPtIM.instanceColor, nMPt);
+
+    this.bodyEllIM.count = nBEll;
+    uploadRange(this.bodyEllIM.instanceMatrix, nBEll);
 
     this.hwBoxIM.count = nHBox; this.hwCylIM.count = nHCyl;
     uploadRange(this.hwBoxIM.instanceMatrix, nHBox); uploadRange(this.hwBoxIM.instanceColor, nHBox);

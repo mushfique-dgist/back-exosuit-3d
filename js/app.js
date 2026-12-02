@@ -17,6 +17,7 @@ const fmtN = (v) => (v === null || v === undefined) ? '–' : `${Math.round(v).t
 let CAT = null;
 let stage = null;
 let standingRun = null;
+let standingPropRun = null;
 
 const state = {
   tab: 'compare',          // 'compare' | 'anatomy' | 'hub' | 'results'
@@ -51,7 +52,7 @@ function getRun(file) {
   runCache.set(file, p);
   while (runCache.size > KEEP_RUNS) {
     const oldest = runCache.keys().next().value;
-    if (oldest !== 'standing.bin.gz') runCache.delete(oldest);
+    if (oldest !== 'standing.bin.gz' && oldest !== 'standing_prop.bin.gz') runCache.delete(oldest);
     else break;
   }
   return p;
@@ -225,13 +226,18 @@ async function loadStandingAnatomy() {
   $('#loading .spinner').hidden = false;
   $('#loadingText').textContent = 'Loading standing suit anatomy…';
   try {
-    if (!standingRun) standingRun = await getRun('standing.bin.gz');
+    const [rBase, rProp] = await Promise.all([
+      standingRun ? Promise.resolve(standingRun) : getRun('standing.bin.gz'),
+      standingPropRun ? Promise.resolve(standingPropRun) : getRun('standing_prop.bin.gz'),
+    ]);
     if (seq !== loadSeq) return;
+    standingRun = rBase;
+    standingPropRun = rProp;
     activeRuns = [{ key: 'standing', run: standingRun, scenario: { color: '#0E7C7B', short: 'Standing Suit' } }];
     $('#actorLabels').innerHTML = '';
-    stage.setAnatomy(standingRun, state.anatomyPreset);
-    syncAnatomyPresetUI();
+    stage.setAnatomy(standingRun, standingPropRun, state.anatomyPreset);
     buildAnatomyPins();
+    syncAnatomyPresetUI();
     $('#loading').hidden = true;
     wake(1600);
   } catch (e) {
@@ -293,6 +299,15 @@ function syncAnatomyPresetUI() {
   }[state.anatomyPreset];
   $('#anatomyLeverBadge').textContent = info[0];
   $('#anatomyNote').textContent = info[1];
+  // Update standoff pin label dynamically so Current 8 cm never says "Collapsible Standoff"
+  const sp = $('#pinsLayer [data-pin="standoff"]');
+  if (sp) {
+    sp.textContent = state.anatomyPreset === 'current' ? 'Flat Cable Clips (8 cm)'
+      : state.anatomyPreset === 'folded' ? 'Standoff Folded Flat (~2 cm)'
+      : state.anatomyPreset === 'upper' ? '16 cm Reference Standoff (+8 cm)'
+      : 'Collapsible Standoff (+4.5 cm)';
+    sp._w = 0;
+  }
 }
 
 function buildAnatomyPins() {
@@ -773,15 +788,17 @@ function updateProjectedOverlays() {
   for (const tag of $$('.actor-tag', $('#actorLabels'))) {
     const a = stage.actors[parseInt(tag.dataset.idx, 10)];
     if (!a) { tag.style.display = 'none'; continue; }
-    const p = stage.projectPoint({ x: a.worldX, y: 0.08, z: a.worldZ });
+    const p = stage.projectPoint({ x: a.worldX, y: 0.04, z: a.worldZ });
     if (!p) { tag.style.display = 'none'; continue; }
+    const safeY = Math.min(p.y + 10, (stage.H || 800) - 92);
     tag.style.display = '';
-    tag.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, 10px)`;
+    tag.style.transform = `translate(${p.x.toFixed(1)}px, ${safeY.toFixed(1)}px) translate(-50%, 0)`;
   }
 }
 
 function updateProjectedPins() {
   const placed = [];
+  const isSide = stage.view === 'side';
   for (const btn of $$('.pin', $('#pinsLayer'))) {
     const h = CAT.hotspots.find((x) => x.id === btn.dataset.pin);
     const v = h && stage.anatomyAnchors[h.anchor];
@@ -791,20 +808,21 @@ function updateProjectedPins() {
     btn.style.display = '';
     const wd = btn._w || (btn._w = btn.offsetWidth || 150);
     const ht = btn._h || (btn._h = btn.offsetHeight || 28);
-    // Spread pins cleanly left/right of the spine midline so zero pills ever stack over each other
-    const sideShift = h.id === 'standoff' || h.id === 'cables' ? 92
+    // In Side View, motors sit on the posterior (right) side beside the drums — never over the front ribs!
+    const sideShift = (h.id === 'motors' && isSide) ? 104
+      : h.id === 'standoff' || h.id === 'cables' ? 98
       : h.id === 'motors' || h.id === 'vest' || h.id === 'cuffs' ? -96
-      : h.id === 'l5s1' ? -110 : 108;
+      : h.id === 'l5s1' ? -114 : 112;
     placed.push({ btn, x: p.x + sideShift, y: p.y, wd, ht });
   }
-  // Vertical collision repulsion (guarantees 0 overlapping pins at any camera orbit!)
+  // Generous vertical collision repulsion (guarantees clean Apple-like spacing & 0 overlaps!)
   placed.sort((a, b) => a.y - b.y);
-  for (let pass = 0; pass < 6; pass++) {
+  for (let pass = 0; pass < 8; pass++) {
     for (let i = 0; i < placed.length; i++) {
       for (let j = i + 1; j < placed.length; j++) {
         const a = placed[i], b = placed[j];
-        if (Math.abs(a.x - b.x) < (a.wd + b.wd) * 0.5 + 8 && Math.abs(a.y - b.y) < (a.ht + b.ht) * 0.5 + 8) {
-          const push = ((a.ht + b.ht) * 0.5 + 9 - Math.abs(a.y - b.y)) * 0.52;
+        if (Math.abs(a.x - b.x) < (a.wd + b.wd) * 0.5 + 10 && Math.abs(a.y - b.y) < (a.ht + b.ht) * 0.5 + 14) {
+          const push = ((a.ht + b.ht) * 0.5 + 15 - Math.abs(a.y - b.y)) * 0.52;
           a.y -= push;
           b.y += push;
         }

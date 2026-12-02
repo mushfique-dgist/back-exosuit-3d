@@ -106,12 +106,13 @@ main { min-height: calc(100vh - 58px); }
 .slot-pick { display: flex; align-items: center; gap: 8px; }
 .slot-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
 .slot-pick label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+.topbar, .hud-bar-top, .hud-dock-bottom, .pin, .actor-tag {
+  -webkit-user-select: none; user-select: none;
+}
+
 .slot-pick select {
-  -webkit-appearance: none; -moz-appearance: none; appearance: none;
-  background: transparent; border: 0; padding: 2px 20px 2px 0;
+  background: transparent; border: 0; padding: 2px 4px 2px 0;
   font: 600 13.5px/1.25 var(--font); color: var(--ink); cursor: pointer; max-width: 245px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 2px center;
 }
 .slot-pick select:focus-visible { outline: 2px solid var(--blue); border-radius: 6px; }
 .vs-sep { font-size: 11px; font-weight: 650; color: var(--muted); padding: 0 2px; }
@@ -365,9 +366,11 @@ main { min-height: calc(100vh - 58px); }
 @media (max-width: 960px) {
   .topbar { padding: 0 12px; gap: 8px; }
   .brand .tag, .top-actions { display: none; }
-  .hud-bar-top { flex-direction: column; align-items: stretch; top: 10px; left: 10px; right: 10px; }
+  .hud-bar-top { flex-direction: column; align-items: stretch; top: 10px; left: 10px; right: 10px; gap: 8px; }
+  .anatomy-hud { padding: 6px 10px; gap: 8px; }
+  .anatomy-hud .note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .compare-picker { flex-wrap: wrap; }
   .live-hud { justify-content: space-between; }
   .hud-dock-bottom { flex-wrap: wrap; justify-content: center; bottom: 10px; }
-  .drawer { left: 10px; right: 10px; width: auto; top: auto; max-height: 54vh; }
+  .drawer { left: 10px; right: 10px; width: auto; top: auto; bottom: 84px; max-height: 44vh; }
 }
