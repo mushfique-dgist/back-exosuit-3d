@@ -243,7 +243,7 @@
       "mass_kg": 0.6,
       "control_type": "Zero-shot transfer (no retraining)",
       "summary": "Same controller transferred with zero retraining to a soft 5 kN/m textile vest: identical spine relief, lowest cable jerk (259 N).",
-      "detail": "Human soft vests naturally sit at 1-5 kN/m (Yandell 2017). This proves Seonghwan's vest may replace any metal inline spring altogether — measure the vest first in half a day!",
+      "detail": "Soft textile interfaces naturally absorb substantial cable loading work (Yandell 2017), and our zero-shot 5 kN/m test matches 20 kN/m within 0.15%. Seonghwan's real vest stiffness has not been measured yet — measure it first in half a day before buying any spring!",
       "stats": {
         "finishes": 233.7,
         "total_lifts": 288,
@@ -495,9 +495,9 @@
       "title": "Soft Vest Compliance Zero-Shot Test (5 kN/m)",
       "badge": "Lowest Cable Jerk",
       "owner": "Mushfique (Confirming Prof.'s Vest Intuition)",
-      "one_liner": "Soft textile straps (1-5 kN/m) cut cable jerk to 259 N with zero loss in spine relief — no motorcycle spring needed.",
-      "vs_current": "Cable jerk cut almost in half (490 N -> 259 N), identical relief to 20 kN/m",
-      "details": "A 20 kN/m inline spring is only finger-sized (15 mm stretch, 2.25 J at 300 N) and loses 0% static pull. Even better, Yandell (2017) showed soft vests naturally sit at 1-5 kN/m, and our zero-shot 5 kN/m transfer matched 20 kN/m within 0.15%.",
+      "one_liner": "Soft textile compliance (5 kN/m zero-shot) cuts cable jerk to 259 N with zero loss in spine relief — measure the real vest before buying any spring.",
+      "vs_current": "Cable jerk cut almost in half (454 N w/ brake, 490 N brake off -> 259 N), identical relief to 20 kN/m",
+      "details": "A 20 kN/m inline spring is only finger-sized (15 mm stretch, 2.25 J at 300 N) and passes 100% of static pull. Soft interfaces absorb significant cable work (Yandell 2017), and our zero-shot 5 kN/m transfer matched 20 kN/m within 0.15% — so measure Seonghwan's real vest stiffness first.",
       "run_key": "prop_softvest",
       "compare_with": "cur_rule"
     },
@@ -534,9 +534,9 @@
       "title": "Failure #2: Symmetric / Constant Upright Pulling",
       "badge": "Fixed (1 Line)",
       "owner": "Phase A Audit",
-      "one_liner": "Old symmetric |angle| control pulled 146 N while standing upright (-21.7° back lean), adding +24% standing squeeze and 2.6× motor heat.",
-      "vs_current": "Forward-only gate cuts standing tension from 146 N -> 0.0 N",
-      "details": "When holding a 10 kg box upright, our simulated wearer leans 21.7° backward to balance the weight. One-line forward-only gating eliminates all standing pull (we will verify real human standing lean on the lab rig).",
+      "one_liner": "Old symmetric |angle| control kept pulling 133–151 N while standing upright holding the box, adding +6.3% to +26.2% standing squeeze.",
+      "vs_current": "Forward-only gate cuts standing tension from 133–151 N -> 0.0 N",
+      "details": "When holding a 10 kg box upright, our simulated wearer leans backward to balance the load. A symmetric |angle| rule pulled 133 N delivered (147 N commanded, +6.3% standing squeeze on the paired 26-lift test; 151 N / +26.2% on our earlier 8 cm controller). One-line forward-only gating cuts standing pull to 0 N (real human standing lean will be measured on the lab rig).",
       "run_key": "cur_rule",
       "compare_with": "off"
     },
@@ -560,9 +560,9 @@
       "title": "Failure #4: Lift-Up Phase Force Boost (Bio-Inspired Timing)",
       "badge": "Falsified",
       "owner": "Phase B2 Probe",
-      "one_liner": "Boosting tension during upward extension pushed peak compression up to +4.6% because 77% of spine peaks happen mid-lift (~1.0 s), not at grasp.",
+      "one_liner": "Boosting tension during upward extension pushed peak compression up to +3.1% to +4.6% because peaks come mid-lift (median ~1.0 s; only 23% in the first 0.4 s).",
       "vs_current": "Higher peak squeeze and fewer completed lifts",
-      "details": "Empirical timing analysis showed peak L5-S1 compression happens during active extension (~1.0 s), refuting the intuition that grasp is the only peak window.",
+      "details": "Empirical timing analysis across 48 lifts showed peak L5-S1 compression occurs mid-lift (median 1.0 s, only 23% in the first 0.4 s), refuting the intuition that grasp is the only peak window.",
       "run_key": "prop_rl",
       "compare_with": "prop_rule_safe"
     },
@@ -625,7 +625,7 @@
       "title": "Next Step 2 (Days 4–7): Fusion 360 Collapsible Standoff CAD (TailRebuilt Format)",
       "badge": "Next 2 Weeks",
       "owner": "CAD & 3D Print Prototype",
-      "one_liner": "Parametric <= 0.6 kg collapsible +4.5 cm standoff matching DGIST-SAIL/TailRebuilt, 3D-printed to test real lumbar belt comfort (~157 N reaction).",
+      "one_liner": "Parametric <= 0.6 kg collapsible +4.5 cm standoff matching DGIST-SAIL/TailRebuilt, 3D-printed to bench-test real lumbar belt comfort (Lamers & Zelik's prototype pressed at 157 N peak).",
       "vs_current": "Brings the +4.5 cm simulation win onto Seonghwan's physical suit",
       "details": "Delivers assembly/.f3d, parts/{.f3d,.step,.stl}, and docs/매개변수.md. Unmodeled lumbar belt pressure is verified directly on the bench before human lifting trials.",
       "run_key": "prop_rl",
@@ -674,8 +674,8 @@
       "id": "vest",
       "label": "Soft Vest & Straps",
       "anchor": "shoulder_l",
-      "short": "Natural 1–5 kN/m compliance",
-      "body": "Soft textile vests naturally stretch slightly under pull (Yandell 2017). Our zero-shot 5 kN/m test showed this soft stretch cuts cable jerk down to 259 N with zero loss in steady lifting support — measure Seonghwan's vest first!",
+      "short": "Measure real vest stiffness first",
+      "body": "Soft textile interfaces absorb significant cable loading work (Yandell 2017), and our zero-shot 5 kN/m test cut cable jerk down to 259 N with zero loss in steady lifting support. Because nobody has measured Seonghwan's vest stiffness yet, a half-day pull test comes first!",
       "current_note": "Series compliance never weakens static lifting force; it only cushions sudden snatch spikes."
     },
     {
@@ -690,8 +690,8 @@
       "id": "belt",
       "label": "Waist Belt & Lumbar Pad",
       "anchor": "belt_back",
-      "short": "Bench-test ~157 N comfort first",
-      "body": "Anchors the lower standoff struts to the pelvis. Honest caveat: MuJoCo does not model soft-tissue skin comfort under the ~157 N lumbar reaction, so bench-testing belt padding is our first hardware check.",
+      "short": "Bench-test lumbar pad comfort first",
+      "body": "Anchors the lower standoff struts to the pelvis. Honest caveat: MuJoCo does not model soft-tissue skin comfort (Lamers & Zelik's extension mechanism pressed with 157 N at peak in their 1-wearer prototype), so bench-testing belt padding is our first hardware check.",
       "current_note": "Low-profile padding distributes load cleanly across the sacrum and iliac crest."
     },
     {
