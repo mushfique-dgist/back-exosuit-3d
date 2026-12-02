@@ -23,6 +23,7 @@ const state = {
   tab: 'compare',          // 'compare' | 'anatomy' | 'hub' | 'results'
   leftKey: 'cur_rule',
   rightKey: 'prop_rl',
+  postureKey: 'twisted_squat',
   anatomyPreset: 'proposed',
   pinsOn: true,
   activePin: null,
@@ -42,6 +43,11 @@ let loadSeq = 0;
 
 function getScenario(key) {
   return CAT.scenarios.find((s) => s.key === key) || CAT.scenarios[0];
+}
+
+function getPosture(key) {
+  const list = CAT.postures || [{ key: 'twisted_squat', dir: '', short: 'Deep Twisted Squat', desc: '' }];
+  return list.find((p) => p.key === key) || list[0];
 }
 
 function getRun(file) {
@@ -71,6 +77,7 @@ async function init() {
 
   state.leftKey = CAT.default_left || 'cur_rule';
   state.rightKey = CAT.default_right || 'prop_rl';
+  state.postureKey = CAT.default_posture || 'twisted_squat';
   readHash();
 
   populateSelectors();
@@ -124,6 +131,7 @@ function readHash() {
   if (state.tab === 'compare') {
     if (parts[1] && CAT.scenarios.some((s) => s.key === parts[1])) state.leftKey = parts[1];
     if (parts[2] && CAT.scenarios.some((s) => s.key === parts[2])) state.rightKey = parts[2];
+    if (parts[3] && (CAT.postures || []).some((p) => p.key === parts[3])) state.postureKey = parts[3];
   } else if (state.tab === 'anatomy' && ['current', 'proposed', 'folded', 'upper'].includes(parts[1])) {
     state.anatomyPreset = parts[1];
   } else if (state.tab === 'hub' && parts[1]) {
@@ -133,7 +141,10 @@ function readHash() {
 
 function writeHash() {
   let h = state.tab;
-  if (state.tab === 'compare') h += `/${state.leftKey}/${state.rightKey}`;
+  if (state.tab === 'compare') {
+    h += `/${state.leftKey}/${state.rightKey}`;
+    if (state.postureKey && state.postureKey !== (CAT?.default_posture || 'twisted_squat')) h += `/${state.postureKey}`;
+  }
   else if (state.tab === 'anatomy') h += `/${state.anatomyPreset}`;
   else if (state.tab === 'hub' && state.hubFilter !== 'all') h += `/${state.hubFilter}`;
   const full = `#${h}`;
@@ -157,6 +168,10 @@ function populateSelectors() {
   $('#selRight').innerHTML = html;
   $('#selLeft').value = state.leftKey;
   $('#selRight').value = state.rightKey;
+  if ($('#selPosture') && CAT.postures) {
+    $('#selPosture').innerHTML = CAT.postures.map((p) => `<option value="${p.key}">${p.short}</option>`).join('');
+    $('#selPosture').value = state.postureKey;
+  }
 }
 
 async function syncTab(load3D = true) {
@@ -192,15 +207,19 @@ async function loadComparePair() {
   $('#selRight').value = state.rightKey;
   const sL = getScenario(state.leftKey);
   const sR = getScenario(state.rightKey);
+  const post = getPosture(state.postureKey);
+  if ($('#selPosture')) $('#selPosture').value = post.key;
   $('#dotLeft').style.background = sL.color;
   $('#dotRight').style.background = sR.color;
 
   $('#loading').hidden = false;
   $('#loading .spinner').hidden = false;
-  $('#loadingText').textContent = `Loading ${sL.short} vs ${sR.short}…`;
+  $('#loadingText').textContent = `Loading ${sL.short} vs ${sR.short} (${post.short})…`;
+
+  const fileFor = (sc) => post.dir ? `runs/${post.dir}${sc.key}.bin.gz` : sc.file;
 
   try {
-    const [rL, rR] = await Promise.all([getRun(sL.file), getRun(sR.file)]);
+    const [rL, rR] = await Promise.all([getRun(fileFor(sL)), getRun(fileFor(sR))]);
     if (seq !== loadSeq) return;
     activeRuns = [
       { key: sL.key, run: rL, scenario: sL },
@@ -211,7 +230,7 @@ async function loadComparePair() {
     $('#timeSlider').max = state.dur.toFixed(2);
     stage.setCompareActors(activeRuns);
     buildActorTags();
-    updateCompareSummary(sL, sR);
+    updateCompareSummary(sL, sR, post, rL, rR);
     $('#loading').hidden = true;
     wake(1600);
   } catch (e) {
@@ -256,7 +275,7 @@ function buildActorTags() {
   `).join('');
 }
 
-function updateCompareSummary(sL, sR) {
+function updateCompareSummary(sL, sR, post, rL, rR) {
   const stR = sR.stats;
   $('#hudRelief').textContent = fmtPct(stR.lift_cum_pct);
   $('#hudRelief').className = `v num ${stR.lift_cum_pct <= -8 ? 'good' : ''}`;
@@ -283,7 +302,12 @@ function updateCompareSummary(sL, sR) {
     `<tr><td>${k}</td><td class="num">${a}</td><td class="num" style="font-weight:650">${b}</td></tr>`
   ).join('');
 
-  $('#drawerExplain').innerHTML = `<strong>${sL.short}:</strong> ${sL.summary}<br><br><strong>${sR.short}:</strong> ${sR.summary}`;
+  const pL = rL?.head?.summary?.mean_lift_comp_N;
+  const pR = rR?.head?.summary?.mean_lift_comp_N;
+  const postNote = post ? `<strong>Active Posture (${post.short}):</strong> ${post.desc}${
+    (pL && pR) ? ` · This lift mean squeeze: ${fmtN(pL)} vs ${fmtN(pR)}.` : ''
+  }<br><br>` : '';
+  $('#drawerExplain').innerHTML = `${postNote}<strong>${sL.short}:</strong> ${sL.summary}<br><br><strong>${sR.short}:</strong> ${sR.summary}`;
 }
 
 // =========================================================================
@@ -605,6 +629,9 @@ function wireUI() {
 
   $('#selLeft').addEventListener('change', (e) => { state.leftKey = e.target.value; writeHash(); loadComparePair(); });
   $('#selRight').addEventListener('change', (e) => { state.rightKey = e.target.value; writeHash(); loadComparePair(); });
+  if ($('#selPosture')) {
+    $('#selPosture').addEventListener('change', (e) => { state.postureKey = e.target.value; state.time = 0; writeHash(); loadComparePair(); });
+  }
 
   $('#btnDetails').addEventListener('click', () => {
     state.detailsOpen = !state.detailsOpen;

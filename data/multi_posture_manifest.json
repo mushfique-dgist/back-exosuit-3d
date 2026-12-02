@@ -1,0 +1,1539 @@
+{
+ "postures": [
+  [
+   "sym_squat",
+   5092,
+   "Symmetric Front Squat (0\u00b0 twist, mid box, deep knees)"
+  ],
+  [
+   "deep_stoop_opp",
+   3082,
+   "Deep Opposite-Twist Stoop (+14\u00b0 twist, \u22129\u00b0 bend, low box)"
+  ],
+  [
+   "straight_twist",
+   4422,
+   "Straight-Leg Extreme Twist (+29\u00b0 twist, +17\u00b0 bend, straight knees)"
+  ]
+ ],
+ "runs": [
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "band_soft",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 150868,
+   "md5": "f56574c24392f315b0d267fd962bfdd3",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5259100492992506e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.80662592937464e-05
+   },
+   "summary": {
+    "peak_comp_N": 4242.585026501728,
+    "mean_lift_comp_N": 3302.5147454805183,
+    "peak_ap_N": 2232.408170145559,
+    "peak_ml_N": 578.2462744619033,
+    "peak_cable_N": 66.14312783304057,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.36000000000000004,
+    "stand_comp_N": 2372.6429226985933,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 6.062810913304556,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "band_stiff",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 146348,
+   "md5": "a25af85d06f8f255807842e73544b450",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258834849873892e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5426050045962434e-05
+   },
+   "summary": {
+    "peak_comp_N": 6408.661798309903,
+    "mean_lift_comp_N": 2809.4470720311247,
+    "peak_ap_N": 1111.3410177092485,
+    "peak_ml_N": 745.4395147333984,
+    "peak_cable_N": 705.3447811510435,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.08,
+    "stand_comp_N": 2351.7770201398725,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 40.855567076099504,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "cur_rl",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 160643,
+   "md5": "5475aca2b9e80780df1562c623dbbf2c",
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.5258942689611033e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.7124930748190224e-05
+   },
+   "summary": {
+    "peak_comp_N": 4225.515804202584,
+    "mean_lift_comp_N": 3573.321049686349,
+    "peak_ap_N": 2113.3495080810153,
+    "peak_ml_N": 483.41778404074296,
+    "peak_cable_N": 217.2402938794167,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.86,
+    "stand_comp_N": 2377.252812582325,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 6.747194547437851,
+    "work_pos_J": 29.803777468258446
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "cur_rule",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 162318,
+   "md5": "feeb161855671c394753a5ce6e4b1409",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258814608176685e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.8441128919087788e-05
+   },
+   "summary": {
+    "peak_comp_N": 4159.028253267194,
+    "mean_lift_comp_N": 3619.7447470455763,
+    "peak_ap_N": 2100.5046345538094,
+    "peak_ml_N": 495.22590075214833,
+    "peak_cable_N": 182.4023125047705,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.92,
+    "stand_comp_N": 2371.5604700890767,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 7.064733940513053,
+    "work_pos_J": 29.561310877341114
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "off",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 172165,
+   "md5": "5cce0f39b9b3499e1701ca4bea0b2157",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5258916186730847e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5754835395241926e-05
+   },
+   "summary": {
+    "peak_comp_N": 4226.784863356761,
+    "mean_lift_comp_N": 3826.378058892163,
+    "peak_ap_N": 2267.3705052598475,
+    "peak_ml_N": 980.5243203685355,
+    "peak_cable_N": 0.0,
+    "end_time_s": 6.0,
+    "t_peak_s": 3.64,
+    "stand_comp_N": 2888.4102937994703,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 0.0,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "prop_nodamp",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 171826,
+   "md5": "2058d67ee7246bebe03fd8cbac803cbb",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5259041474910418e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.919133342427216e-05
+   },
+   "summary": {
+    "peak_comp_N": 4172.321507774495,
+    "mean_lift_comp_N": 3915.594449673425,
+    "peak_ap_N": 2234.3779699046613,
+    "peak_ml_N": 611.112184253041,
+    "peak_cable_N": 187.11770799431875,
+    "end_time_s": 6.0,
+    "t_peak_s": 1.52,
+    "stand_comp_N": 2350.0355911666043,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.266479023978158,
+    "work_pos_J": 24.18589190277813
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "prop_rl",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 142485,
+   "md5": "be248500e9145226594156da09bbb119",
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.5259180443816245e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.7211276616201374e-05
+   },
+   "summary": {
+    "peak_comp_N": 4602.440789976833,
+    "mean_lift_comp_N": 2979.702889078621,
+    "peak_ap_N": 1967.903096023395,
+    "peak_ml_N": 470.20234849908957,
+    "peak_cable_N": 252.4110246049954,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.38,
+    "stand_comp_N": 2329.321233420323,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.336892782198737,
+    "work_pos_J": 51.010946493676556
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "prop_rule_safe",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 153680,
+   "md5": "be18748e61b5b481f95c90bbd7a1f482",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258953290242516e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.7961332504933267e-05
+   },
+   "summary": {
+    "peak_comp_N": 4166.94600468233,
+    "mean_lift_comp_N": 3417.8682998524746,
+    "peak_ap_N": 2142.785490122405,
+    "peak_ml_N": 393.97496993232,
+    "peak_cable_N": 125.69488435249781,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.42000000000000004,
+    "stand_comp_N": 2369.802556596613,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.639510148553041,
+    "work_pos_J": 25.347177273959055
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "prop_rule_tuned",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 139148,
+   "md5": "4ed95f4623f58131690d74865d3dfbac",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259239907305933e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.6930267187808e-05
+   },
+   "summary": {
+    "peak_comp_N": 4757.723892398642,
+    "mean_lift_comp_N": 2728.27211981743,
+    "peak_ap_N": 1257.1757035734258,
+    "peak_ml_N": 525.0525629901001,
+    "peak_cable_N": 347.4609234120951,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.36000000000000004,
+    "stand_comp_N": 2324.7996210375372,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 19.798262773135313,
+    "work_pos_J": 107.81668315402642
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "prop_softvest",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 140975,
+   "md5": "4405ae53926bbba8189d0b6e006af789",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259028568725616e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.8364292299354332e-05
+   },
+   "summary": {
+    "peak_comp_N": 4493.370154151645,
+    "mean_lift_comp_N": 2966.155041247652,
+    "peak_ap_N": 1736.9732491607012,
+    "peak_ml_N": 381.8841663019083,
+    "peak_cable_N": 127.53652614592315,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.4,
+    "stand_comp_N": 2327.3598662757895,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.02408605396741,
+    "work_pos_J": 51.23626731402807
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "deep_stoop_opp",
+   "key": "upper_16cm",
+   "lift_id": 3082,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 142302,
+   "md5": "64f9e60888750ee4576fa412e3f08d8b",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259160237840463e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.591203683444121e-05
+   },
+   "summary": {
+    "peak_comp_N": 4530.748364794604,
+    "mean_lift_comp_N": 2845.5319407013,
+    "peak_ap_N": 1432.2402548344185,
+    "peak_ml_N": 424.7689172461583,
+    "peak_cable_N": 292.3252142668206,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.38,
+    "stand_comp_N": 2340.7042174678604,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 10.385617600975133,
+    "work_pos_J": 54.66532846577288
+   },
+   "start": {
+    "angles": [
+     1.8,
+     1.0,
+     0.27,
+     0.25,
+     -0.15
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 3082,
+    "mass": 10,
+    "posture_id": "asym_train:79",
+    "split": "train_fit",
+    "strength": 1.0
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "band_soft",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 166671,
+   "md5": "ba764967674b617be6db4659c7645fc6",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259159567460046e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.6465030746658513e-05
+   },
+   "summary": {
+    "peak_comp_N": 4676.12138055472,
+    "mean_lift_comp_N": 3631.460025259787,
+    "peak_ap_N": 2361.971984643825,
+    "peak_ml_N": 1429.43598421871,
+    "peak_cable_N": 67.44664190642173,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.28,
+    "stand_comp_N": 2963.1366419375167,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.772134725438568,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "band_stiff",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 170110,
+   "md5": "ff2ea9b78638536d778f0f4294132918",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259031347969465e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.9020430275084053e-05
+   },
+   "summary": {
+    "peak_comp_N": 6000.623034762699,
+    "mean_lift_comp_N": 3326.5898888575753,
+    "peak_ap_N": 2871.1637706801753,
+    "peak_ml_N": 2145.3175871179787,
+    "peak_cable_N": 642.8300493358234,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2952.4757939213746,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 32.66897924099912,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "cur_rl",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 165496,
+   "md5": "24b73baaf1a9bf201ddd6ec23791c06d",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5259073263662604e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.6149284816590068e-05
+   },
+   "summary": {
+    "peak_comp_N": 4693.712748405462,
+    "mean_lift_comp_N": 3670.739490433308,
+    "peak_ap_N": 2307.995360224751,
+    "peak_ml_N": 1431.7601809775333,
+    "peak_cable_N": 338.1787279300896,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.4,
+    "stand_comp_N": 2977.337423921707,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 3.345364770523543,
+    "work_pos_J": 19.98892317094323
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "cur_rule",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 166204,
+   "md5": "e8276de46dd34f777e0cab06ddcd0d5d",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259136343759305e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.743089723400427e-05
+   },
+   "summary": {
+    "peak_comp_N": 4620.780866438498,
+    "mean_lift_comp_N": 3670.818638762567,
+    "peak_ap_N": 2364.6199082020667,
+    "peak_ml_N": 1450.3806542372286,
+    "peak_cable_N": 390.9499219594417,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.5,
+    "stand_comp_N": 2973.593351668121,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 2.423521829690583,
+    "work_pos_J": 16.627968656114124
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "off",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 170249,
+   "md5": "a5d079c2d8717dc17ce076b64d24c4f9",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5259241726794937e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.716284620296605e-05
+   },
+   "summary": {
+    "peak_comp_N": 4549.812403617665,
+    "mean_lift_comp_N": 3706.494781230116,
+    "peak_ap_N": 2370.860431398999,
+    "peak_ml_N": 1330.1931788418601,
+    "peak_cable_N": 0.0,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.9600000000000001,
+    "stand_comp_N": 2974.254859054636,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 0.0,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "prop_nodamp",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 166681,
+   "md5": "6f021b1508c867e1eaee69a56dc32c11",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259055911168162e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5271264191273346e-05
+   },
+   "summary": {
+    "peak_comp_N": 4597.083205121607,
+    "mean_lift_comp_N": 3706.2218329004095,
+    "peak_ap_N": 2387.229790080807,
+    "peak_ml_N": 1430.4847405820756,
+    "peak_cable_N": 126.53022752638874,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.92,
+    "stand_comp_N": 2965.825848694513,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 0.7933345369421959,
+    "work_pos_J": 15.101830648239723
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "prop_rl",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 159497,
+   "md5": "1826a401a7f03ce0fcc65d1dd59993b4",
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.5259199608430585e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.66315085351021e-05
+   },
+   "summary": {
+    "peak_comp_N": 4816.942779276556,
+    "mean_lift_comp_N": 3503.932797344067,
+    "peak_ap_N": 1932.0244628415762,
+    "peak_ml_N": 1513.4065895377357,
+    "peak_cable_N": 207.65667949430545,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.28,
+    "stand_comp_N": 2958.013347221711,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.60515403768735,
+    "work_pos_J": 52.11677641974741
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "prop_rule_safe",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 162197,
+   "md5": "cde0b5f3cbb6badd76240de5d958264a",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259204593165432e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5696428062049748e-05
+   },
+   "summary": {
+    "peak_comp_N": 4633.641975406223,
+    "mean_lift_comp_N": 3664.8736903760455,
+    "peak_ap_N": 2343.335932643941,
+    "peak_ml_N": 1408.9254164057738,
+    "peak_cable_N": 139.86435004579334,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.9,
+    "stand_comp_N": 2961.0060124420847,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 1.7842937463592743,
+    "work_pos_J": 16.45712844363923
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "prop_rule_tuned",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 144989,
+   "md5": "b352c1c4f7b2f4c53435a1d5115ec29b",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259135090150977e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.8486765211832576e-05
+   },
+   "summary": {
+    "peak_comp_N": 5014.1475968245795,
+    "mean_lift_comp_N": 3317.2316145255627,
+    "peak_ap_N": 2057.114901973945,
+    "peak_ml_N": 1653.7539925709343,
+    "peak_cable_N": 358.5409410095295,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.32,
+    "stand_comp_N": 2938.090161248468,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 17.791600961464724,
+    "work_pos_J": 96.00844886203816
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "prop_softvest",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 159404,
+   "md5": "53e9637ea0a9796f632a0d35d0183907",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5258640061022177e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.8435075124955134e-05
+   },
+   "summary": {
+    "peak_comp_N": 4764.079446785536,
+    "mean_lift_comp_N": 3512.172823486928,
+    "peak_ap_N": 1929.2975087053494,
+    "peak_ml_N": 1458.6034920253924,
+    "peak_cable_N": 95.00578117181237,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.34,
+    "stand_comp_N": 2958.5553138364803,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.36503919077499,
+    "work_pos_J": 53.48669406154439
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "straight_twist",
+   "key": "upper_16cm",
+   "lift_id": 4422,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 158198,
+   "md5": "673f6f894a34bb57d8f30bb89680b296",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259230844333338e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.663361489751992e-05
+   },
+   "summary": {
+    "peak_comp_N": 4681.641496729671,
+    "mean_lift_comp_N": 3548.4329292742805,
+    "peak_ap_N": 1951.6253555249991,
+    "peak_ml_N": 1456.2155545638093,
+    "peak_cable_N": 204.33850019737565,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.30000000000000004,
+    "stand_comp_N": 2969.7937087985306,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 5.363479713709415,
+    "work_pos_J": 40.13389154224532
+   },
+   "start": {
+    "angles": [
+     1.0,
+     0.3,
+     0.27,
+     0.5,
+     0.3
+    ],
+    "body_mass": 1.0,
+    "eval_seed_base": 9107,
+    "id": 4422,
+    "mass": 10,
+    "posture_id": "asym_train:17",
+    "split": "train_fit",
+    "strength": 1.15
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "band_soft",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 154042,
+   "md5": "fed4f0219caabeb9c9230ceab8289213",
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.5259247695631473e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.655001500273535e-05
+   },
+   "summary": {
+    "peak_comp_N": 5177.627852371961,
+    "mean_lift_comp_N": 3087.5211331108926,
+    "peak_ap_N": 2885.7442863278957,
+    "peak_ml_N": 16.10763713304078,
+    "peak_cable_N": 50.46819163432761,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2508.5545902124127,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 2.8938806277993567,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "band_stiff",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 126470,
+   "md5": "19b110380b12527d814d5ad90ff96215",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259216460505876e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.685202921259844e-05
+   },
+   "summary": {
+    "peak_comp_N": 7008.656936220598,
+    "mean_lift_comp_N": 2619.876713698919,
+    "peak_ap_N": 3257.129508776574,
+    "peak_ml_N": 32.81484030045367,
+    "peak_cable_N": 525.4395365346916,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.06,
+    "stand_comp_N": 2507.6948292826837,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 21.762737425663488,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "cur_rl",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 158949,
+   "md5": "362d0914a576ceb77e1d7f80943755cf",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259248506371836e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.810663176799899e-05
+   },
+   "summary": {
+    "peak_comp_N": 5337.687769559368,
+    "mean_lift_comp_N": 3089.027098666389,
+    "peak_ap_N": 2791.101535876767,
+    "peak_ml_N": 17.38141098448526,
+    "peak_cable_N": 372.7265537978483,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.8400000000000001,
+    "stand_comp_N": 2525.837450406548,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 4.47682062770913,
+    "work_pos_J": 17.49429401449816
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "cur_rule",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 158747,
+   "md5": "80297d7435cede2dac3c1e056c62cf97",
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.5259084502672327e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.611342577185649e-05
+   },
+   "summary": {
+    "peak_comp_N": 5303.146900752391,
+    "mean_lift_comp_N": 3114.810851705416,
+    "peak_ap_N": 2805.376514475827,
+    "peak_ml_N": 16.680496313770217,
+    "peak_cable_N": 305.3682888050002,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.88,
+    "stand_comp_N": 2526.548883318602,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 3.8166298931195417,
+    "work_pos_J": 16.913222018177066
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "off",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 157692,
+   "md5": "c52ae53fd6e728a19a00661023258961",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5259162425729222e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.8388847704285958e-05
+   },
+   "summary": {
+    "peak_comp_N": 5014.825874098881,
+    "mean_lift_comp_N": 3205.561942906001,
+    "peak_ap_N": 2851.9027189857625,
+    "peak_ml_N": 12.705991400547575,
+    "peak_cable_N": 0.0,
+    "end_time_s": 6.0,
+    "t_peak_s": 1.0,
+    "stand_comp_N": 2523.1088141833106,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 0.0,
+    "work_pos_J": 0.0
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "prop_nodamp",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 156358,
+   "md5": "f883bb6019f8bfe486c2505ad0b588d8",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259247164500778e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5528970094002013e-05
+   },
+   "summary": {
+    "peak_comp_N": 5323.80849996796,
+    "mean_lift_comp_N": 3165.3009436347334,
+    "peak_ap_N": 2890.1076657474337,
+    "peak_ml_N": 14.42975634206984,
+    "peak_cable_N": 150.25390991195235,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2506.5755582938236,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 1.5767412266064795,
+    "work_pos_J": 15.450321697177449
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "prop_rl",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 148053,
+   "md5": "739c91f3919531523de24c1d01830e0c",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259091294295146e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.7864155611290187e-05
+   },
+   "summary": {
+    "peak_comp_N": 5366.019140249337,
+    "mean_lift_comp_N": 2713.813632489154,
+    "peak_ap_N": 2440.3077654992635,
+    "peak_ml_N": 30.06282094679361,
+    "peak_cable_N": 248.99082967078692,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2501.455979231776,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 9.400952183177624,
+    "work_pos_J": 37.98022215417244
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "prop_rule_safe",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 157789,
+   "md5": "03770040ccd3b7f42f9c4dbc9baae185",
+   "roundtrip": {
+    "pos_m": 4.999999929213711e-05,
+    "rot": 1.525896842013985e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.643802002899598e-05
+   },
+   "summary": {
+    "peak_comp_N": 5318.484816860256,
+    "mean_lift_comp_N": 3059.8129381764625,
+    "peak_ap_N": 2685.8038340229245,
+    "peak_ml_N": 23.667067744503775,
+    "peak_cable_N": 183.99002441115056,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.8,
+    "stand_comp_N": 2518.2583949917735,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 3.5105353353632993,
+    "work_pos_J": 17.495336955073935
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "prop_rule_tuned",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 143227,
+   "md5": "732247ecfd630e32367aaab6676b2e47",
+   "roundtrip": {
+    "pos_m": 4.999999929212323e-05,
+    "rot": 1.525888144704446e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.5435182813504653e-05
+   },
+   "summary": {
+    "peak_comp_N": 5407.543084897633,
+    "mean_lift_comp_N": 2494.83965648177,
+    "peak_ap_N": 2428.9486713573515,
+    "peak_ml_N": 22.533046140820936,
+    "peak_cable_N": 272.4894835433228,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2494.790693533166,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 15.000548698561952,
+    "work_pos_J": 73.73831359661203
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "prop_softvest",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 150423,
+   "md5": "fb532af142037cd30099bc8fb46b3d5d",
+   "roundtrip": {
+    "pos_m": 4.9999999292109354e-05,
+    "rot": 1.5259074133511935e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.701941765792526e-05
+   },
+   "summary": {
+    "peak_comp_N": 5309.792344935788,
+    "mean_lift_comp_N": 2698.281198494898,
+    "peak_ap_N": 2462.625392502064,
+    "peak_ml_N": 25.819450950294748,
+    "peak_cable_N": 185.10725334865816,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2504.594661906398,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 10.295022886520734,
+    "work_pos_J": 43.609964037969746
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  },
+  {
+   "pkey": "sym_squat",
+   "key": "upper_16cm",
+   "lift_id": 5092,
+   "finished": true,
+   "fell": false,
+   "frames": 150,
+   "bytes": 140386,
+   "md5": "8b4430632417cfab5dd0652a8dce64e9",
+   "roundtrip": {
+    "pos_m": 4.999999929211629e-05,
+    "rot": 1.5259143920864915e-05,
+    "f4": 0.0,
+    "u1": 0,
+    "quat_norm_err": 2.9075294060376677e-05
+   },
+   "summary": {
+    "peak_comp_N": 5253.962894819705,
+    "mean_lift_comp_N": 2670.139930638116,
+    "peak_ap_N": 2437.9795009617274,
+    "peak_ml_N": 21.22276692385825,
+    "peak_cable_N": 240.98291525461167,
+    "end_time_s": 6.0,
+    "t_peak_s": 0.1,
+    "stand_comp_N": 2506.9292838108336,
+    "stand_tension_N": 0.0,
+    "mean_cable_N": 7.588680718789865,
+    "work_pos_J": 39.44383100255106
+   },
+   "start": {
+    "angles": [
+     1.0,
+     1.4,
+     0.42,
+     0.0,
+     0.0
+    ],
+    "body_mass": 0.8,
+    "eval_seed_base": 9107,
+    "id": 5092,
+    "mass": 10,
+    "posture_id": "train:19",
+    "split": "train_fit",
+    "strength": 1.3
+   }
+  }
+ ]
+}

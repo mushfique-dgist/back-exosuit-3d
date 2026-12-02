@@ -112,10 +112,11 @@ main { min-height: calc(100vh - 58px); }
 
 .slot-pick select {
   background: transparent; border: 0; padding: 2px 4px 2px 0;
-  font: 600 13.5px/1.25 var(--font); color: var(--ink); cursor: pointer; max-width: 245px;
+  font: 600 13.5px/1.25 var(--font); color: var(--ink); cursor: pointer; max-width: 210px;
 }
 .slot-pick select:focus-visible { outline: 2px solid var(--blue); border-radius: 6px; }
 .vs-sep { font-size: 11px; font-weight: 650; color: var(--muted); padding: 0 2px; }
+.pick-div { width: 1px; height: 28px; background: var(--border); flex: 0 0 auto; margin: 0 2px; }
 
 /* Minimal 3-metric live readout + Details button */
 .live-hud { display: flex; align-items: center; gap: 14px; padding: 8px 14px; }
