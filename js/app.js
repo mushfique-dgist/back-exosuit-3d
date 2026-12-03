@@ -140,10 +140,21 @@ function readHash() {
 }
 
 function writeHash() {
+  const defL = CAT?.default_left || 'cur_rule';
+  const defR = CAT?.default_right || 'prop_rl';
+  const defP = CAT?.default_posture || 'twisted_squat';
+  const isDefaultCompare = state.tab === 'compare'
+    && state.leftKey === defL
+    && state.rightKey === defR
+    && state.postureKey === defP;
+  if (isDefaultCompare) {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    return;
+  }
   let h = state.tab;
   if (state.tab === 'compare') {
     h += `/${state.leftKey}/${state.rightKey}`;
-    if (state.postureKey && state.postureKey !== (CAT?.default_posture || 'twisted_squat')) h += `/${state.postureKey}`;
+    if (state.postureKey && state.postureKey !== defP) h += `/${state.postureKey}`;
   }
   else if (state.tab === 'anatomy') h += `/${state.anatomyPreset}`;
   else if (state.tab === 'hub' && state.hubFilter !== 'all') h += `/${state.hubFilter}`;

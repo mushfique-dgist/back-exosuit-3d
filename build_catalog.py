@@ -533,6 +533,42 @@ glossary = {
     "finishes": "Completed Lifts & Falls: Out of 288 heavy 3D unseen lifts, how many our simulated wearer completes without dropping the box or falling. Measures controller stability across tough postures.",
 }
 
+postures = [
+    {
+        "key": "twisted_squat",
+        "dir": "",
+        "short": "Deep Twisted Squat",
+        "desc": "Low 27 cm box · deep knees · −14° twist, +9° side bend (10 kg)",
+    },
+    {
+        "key": "sym_squat",
+        "dir": "sym_squat/",
+        "short": "Symmetric Front Squat",
+        "desc": "Mid 42 cm box · 0° straight ahead · deep knees (10 kg)",
+    },
+    {
+        "key": "deep_stoop_opp",
+        "dir": "deep_stoop_opp/",
+        "short": "Deep Opposite-Twist",
+        "desc": "Low 27 cm box · deep stoop · +14° twist, −9° side bend (10 kg)",
+    },
+    {
+        "key": "straight_twist",
+        "dir": "straight_twist/",
+        "short": "Straight-Leg +29° Twist",
+        "desc": "Low 27 cm box · straight knees · +29° twist, +17° bend (10 kg)",
+    },
+]
+
+# Verify every single posture x scenario .bin.gz file exists on disk!
+missing_runs = []
+for p in postures:
+    for sc in scenarios:
+        rel = f"runs/{p['dir']}{sc['key']}.bin.gz" if p["dir"] else sc["file"]
+        if not (HERE / "data" / rel).exists():
+            missing_runs.append(rel)
+assert not missing_runs, f"Missing 3D lift files: {missing_runs}"
+
 catalog = {
     "built": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     "project": "DGIST SAIL Lab · Active Cable-Driven Back Exosuit",
@@ -554,6 +590,8 @@ catalog = {
     "glossary": glossary,
     "default_left": "cur_rule",
     "default_right": "prop_rl",
+    "default_posture": "twisted_squat",
+    "postures": postures,
 }
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
