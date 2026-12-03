@@ -58,8 +58,20 @@
             <span class="pick-div"></span>
             <div class="slot-pick">
               <div>
-                <label for="selPosture">Posture (10 kg)</label>
+                <label for="selPosture">Posture (8 Unseen)</label>
                 <select id="selPosture" aria-label="Lifting posture selection"></select>
+              </div>
+            </div>
+            <span class="pick-div"></span>
+            <div class="slot-pick">
+              <div>
+                <label>Box Weight</label>
+                <div class="seg-mini weight-seg" id="weightPills" role="group" aria-label="Box weight">
+                  <button data-kg="5">5</button>
+                  <button data-kg="10" class="on">10</button>
+                  <button data-kg="14">14</button>
+                  <button data-kg="16">16 kg</button>
+                </div>
               </div>
             </div>
           </div>
@@ -121,7 +133,7 @@
               <label class="toggle-item"><input type="checkbox" data-opt="hardware" checked> Suit Frame</label>
               <label class="toggle-item"><input type="checkbox" data-opt="cables" checked> Cables</label>
               <label class="toggle-item"><input type="checkbox" data-opt="body" checked> Body Outline</label>
-              <label class="toggle-item"><input type="checkbox" data-opt="box" checked> 10 kg Box</label>
+              <label class="toggle-item"><input type="checkbox" data-opt="box" checked> <span id="lblBoxOpt">Box (10 kg)</span></label>
               <label class="toggle-item"><input type="checkbox" data-opt="overlay"> Ghost Overlay</label>
               <label class="toggle-item"><input type="checkbox" data-opt="shadows" checked> Shadows</label>
             </div>

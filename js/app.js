@@ -23,7 +23,8 @@ const state = {
   tab: 'compare',          // 'compare' | 'anatomy' | 'hub' | 'results'
   leftKey: 'cur_rule',
   rightKey: 'prop_rl',
-  postureKey: 'twisted_squat',
+  postureKey: 'asym_stoop',
+  weightKg: 10,
   anatomyPreset: 'proposed',
   pinsOn: true,
   activePin: null,
@@ -77,7 +78,8 @@ async function init() {
 
   state.leftKey = CAT.default_left || 'cur_rule';
   state.rightKey = CAT.default_right || 'prop_rl';
-  state.postureKey = CAT.default_posture || 'twisted_squat';
+  state.postureKey = CAT.default_posture || 'asym_stoop';
+  state.weightKg = CAT.default_weight || 10;
   readHash();
 
   populateSelectors();
@@ -132,6 +134,10 @@ function readHash() {
     if (parts[1] && CAT.scenarios.some((s) => s.key === parts[1])) state.leftKey = parts[1];
     if (parts[2] && CAT.scenarios.some((s) => s.key === parts[2])) state.rightKey = parts[2];
     if (parts[3] && (CAT.postures || []).some((p) => p.key === parts[3])) state.postureKey = parts[3];
+    if (parts[4]) {
+      const kg = parseInt(parts[4], 10);
+      if ((CAT.weights || [5, 10, 14, 16]).includes(kg)) state.weightKg = kg;
+    }
   } else if (state.tab === 'anatomy' && ['current', 'proposed', 'folded', 'upper'].includes(parts[1])) {
     state.anatomyPreset = parts[1];
   } else if (state.tab === 'hub' && parts[1]) {
@@ -142,11 +148,13 @@ function readHash() {
 function writeHash() {
   const defL = CAT?.default_left || 'cur_rule';
   const defR = CAT?.default_right || 'prop_rl';
-  const defP = CAT?.default_posture || 'twisted_squat';
+  const defP = CAT?.default_posture || 'asym_stoop';
+  const defW = CAT?.default_weight || 10;
   const isDefaultCompare = state.tab === 'compare'
     && state.leftKey === defL
     && state.rightKey === defR
-    && state.postureKey === defP;
+    && state.postureKey === defP
+    && state.weightKg === defW;
   if (isDefaultCompare) {
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     return;
@@ -154,7 +162,9 @@ function writeHash() {
   let h = state.tab;
   if (state.tab === 'compare') {
     h += `/${state.leftKey}/${state.rightKey}`;
-    if (state.postureKey && state.postureKey !== defP) h += `/${state.postureKey}`;
+    if ((state.postureKey && state.postureKey !== defP) || state.weightKg !== defW) {
+      h += `/${state.postureKey}/${state.weightKg}`;
+    }
   }
   else if (state.tab === 'anatomy') h += `/${state.anatomyPreset}`;
   else if (state.tab === 'hub' && state.hubFilter !== 'all') h += `/${state.hubFilter}`;
@@ -180,9 +190,26 @@ function populateSelectors() {
   $('#selLeft').value = state.leftKey;
   $('#selRight').value = state.rightKey;
   if ($('#selPosture') && CAT.postures) {
-    $('#selPosture').innerHTML = CAT.postures.map((p) => `<option value="${p.key}">${p.short}</option>`).join('');
+    const sym = CAT.postures.filter((p) => p.kind === 'sym');
+    const asym = CAT.postures.filter((p) => p.kind !== 'sym');
+    if (sym.length && asym.length) {
+      $('#selPosture').innerHTML =
+        `<optgroup label="Symmetric Lifts (${sym.length})">${sym.map((p) => `<option value="${p.key}">${p.short}</option>`).join('')}</optgroup>` +
+        `<optgroup label="3D Asymmetric Twists (${asym.length})">${asym.map((p) => `<option value="${p.key}">${p.short}</option>`).join('')}</optgroup>`;
+    } else {
+      $('#selPosture').innerHTML = CAT.postures.map((p) => `<option value="${p.key}">${p.short}</option>`).join('');
+    }
     $('#selPosture').value = state.postureKey;
   }
+  syncWeightUI();
+}
+
+function syncWeightUI() {
+  for (const b of $$('#weightPills button')) {
+    b.classList.toggle('on', parseInt(b.dataset.kg, 10) === state.weightKg);
+  }
+  const lbl = $('#lblBoxOpt');
+  if (lbl) lbl.textContent = `Box (${state.weightKg} kg)`;
 }
 
 async function syncTab(load3D = true) {
@@ -220,14 +247,15 @@ async function loadComparePair() {
   const sR = getScenario(state.rightKey);
   const post = getPosture(state.postureKey);
   if ($('#selPosture')) $('#selPosture').value = post.key;
+  syncWeightUI();
   $('#dotLeft').style.background = sL.color;
   $('#dotRight').style.background = sR.color;
 
   $('#loading').hidden = false;
   $('#loading .spinner').hidden = false;
-  $('#loadingText').textContent = `Loading ${sL.short} vs ${sR.short} (${post.short})…`;
+  $('#loadingText').textContent = `Loading ${sL.short} vs ${sR.short} (${post.short} · ${state.weightKg} kg)…`;
 
-  const fileFor = (sc) => post.dir ? `runs/${post.dir}${sc.key}.bin.gz` : sc.file;
+  const fileFor = (sc) => `runs/${post.key}_${state.weightKg}kg/${sc.key}.bin.gz`;
 
   try {
     const [rL, rR] = await Promise.all([getRun(fileFor(sL)), getRun(fileFor(sR))]);
@@ -281,7 +309,7 @@ function buildActorTags() {
   wrap.innerHTML = activeRuns.map((a, i) => `
     <div class="actor-tag" data-idx="${i}">
       <i style="background:${a.scenario.color}"></i>
-      <span>${a.scenario.short}</span>
+      <span>${a.scenario.short}${a.run?.head?.fell ? ' · <b style="color:#DC2626">Fell</b>' : ''}</span>
     </div>
   `).join('');
 }
@@ -294,7 +322,7 @@ function updateCompareSummary(sL, sR, post, rL, rR) {
 
   $('#hudPeak').textContent = fmtPct(stR.peak_pct);
   $('#hudPeak').className = `v num ${stR.peak_pct > 10 ? 'warn' : stR.peak_pct <= 1 ? 'good' : ''}`;
-  $('#hudPeakSub').textContent = `${fmtN(stR.peak_N)} peak`;
+  $('#hudPeakSub').textContent = stR.peak_N ? `${fmtN(stR.peak_N)} peak` : `${stR.total_lifts}-lift cohort`;
 
   $('#thLeft').textContent = sL.short;
   $('#thRight').textContent = sR.short;
@@ -306,8 +334,8 @@ function updateCompareSummary(sL, sR, post, rL, rR) {
     ['Forward–Back Shear', fmtPct(sL.stats.ap_shear_pct), fmtPct(sR.stats.ap_shear_pct)],
     ['Side-Twist Shear', fmtPct(sL.stats.ml_shear_pct), fmtPct(sR.stats.ml_shear_pct)],
     ['Peak Cable Jerk (p95)', fmtN(sL.stats.snatch_p95_N), fmtN(sR.stats.snatch_p95_N)],
-    ['Completed / 288', `${sL.stats.finishes}`, `${sR.stats.finishes}`],
-    ['Falls / 288', `${sL.stats.falls}`, `${sR.stats.falls}`],
+    ['Completed', `${sL.stats.finishes}/${sL.stats.total_lifts}`, `${sR.stats.finishes}/${sR.stats.total_lifts}`],
+    ['Falls', `${sL.stats.falls}/${sL.stats.total_lifts}`, `${sR.stats.falls}/${sR.stats.total_lifts}`],
   ];
   $('#miniCompareTable tbody').innerHTML = rows.map(([k, a, b]) =>
     `<tr><td>${k}</td><td class="num">${a}</td><td class="num" style="font-weight:650">${b}</td></tr>`
@@ -315,10 +343,15 @@ function updateCompareSummary(sL, sR, post, rL, rR) {
 
   const pL = rL?.head?.summary?.mean_lift_comp_N;
   const pR = rR?.head?.summary?.mean_lift_comp_N;
-  const postNote = post ? `<strong>Active Posture (${post.short}):</strong> ${post.desc}${
-    (pL && pR) ? ` · This lift mean squeeze: ${fmtN(pL)} vs ${fmtN(pR)}.` : ''
-  }<br><br>` : '';
-  $('#drawerExplain').innerHTML = `${postNote}<strong>${sL.short}:</strong> ${sL.summary}<br><br><strong>${sR.short}:</strong> ${sR.summary}`;
+  const stL = rL?.head?.fell ? 'Fell' : (rL?.head?.finished ? 'Finished' : 'Incomplete');
+  const stR2 = rR?.head?.fell ? 'Fell' : (rR?.head?.finished ? 'Finished' : 'Incomplete');
+  const postNote = post ? `<strong>Active Lift (${post.short} · ${state.weightKg} kg):</strong> ${post.desc}${
+    (pL && pR) ? ` · This lift mean squeeze: ${fmtN(pL)} (${stL}) vs ${fmtN(pR)} (${stR2}).` : ''
+  }` : '';
+  const armNote = (post && post.kind !== 'sym')
+    ? `<br><span style="color:var(--muted);font-size:11.5px;">Note on tilted box upright: Prof. Rho's upstream human model (<code>arms_lift_model.py</code>) locks arm rotation/abduction (<code>SAGITTAL_LOCK</code>) and pins wrists to box corners at the twisted grasp (<code>CONNECT</code>), so asymmetric lifts naturally hold the box tilted when standing.</span>`
+    : '';
+  $('#drawerExplain').innerHTML = `${postNote}${armNote}<br><br><strong>${sL.short}:</strong> ${sL.summary}<br><br><strong>${sR.short}:</strong> ${sR.summary}`;
 }
 
 // =========================================================================
@@ -372,9 +405,9 @@ function buildHub() {
   const el = $('#hubView');
   const filters = [
     ['all', 'Everything'],
-    ['winner', 'Current Best'],
+    ['winner', 'Current Best & Overnight'],
     ['current', 'Baseline Suit'],
-    ['failed', 'What Failed (7)'],
+    ['failed', 'What Failed (8)'],
     ['future', 'Next 2 Weeks & Future'],
   ];
 
@@ -642,6 +675,17 @@ function wireUI() {
   $('#selRight').addEventListener('change', (e) => { state.rightKey = e.target.value; writeHash(); loadComparePair(); });
   if ($('#selPosture')) {
     $('#selPosture').addEventListener('change', (e) => { state.postureKey = e.target.value; state.time = 0; writeHash(); loadComparePair(); });
+  }
+  for (const b of $$('#weightPills button')) {
+    b.addEventListener('click', () => {
+      const kg = parseInt(b.dataset.kg, 10);
+      if (kg === state.weightKg) return;
+      state.weightKg = kg;
+      state.time = 0;
+      syncWeightUI();
+      writeHash();
+      loadComparePair();
+    });
   }
 
   $('#btnDetails').addEventListener('click', () => {
